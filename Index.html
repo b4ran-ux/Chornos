@@ -65,7 +65,6 @@ const AXES=[
 {title:"Political transformation",left:"Preservation",right:"Revolution",description:"How a movement or administration approaches continuity, reform and fundamental political change."},
 {title:"International relations",left:"International cooperation",right:"Unilateralism",description:"How political actors approach diplomacy, alliances, shared institutions and independent action."}
 ];
-// Info panels provide terminology and context only; they do not suggest an answer.
 const AXIS1=[
 ["Roman Republic","The political authority in the Roman Republic was distributed among magistrates, the Senate and popular assemblies, although these institutions did not possess equal political influence.","Magistrates: elected officials who held executive and judicial responsibilities. Senate: an influential council of senior citizens, especially former magistrates. Popular assemblies: citizen gatherings that voted on laws and elected officials.","The Republic developed over centuries. Political participation was restricted by status, citizenship and gender, and elite influence remained substantial."],
 ["Achaemenid Persian Empire","The Achaemenid Empire combined royal authority with regional administration through satrapies, allowing local governors to exercise substantial responsibilities.","Satrapy: an administrative province. Satrap: an imperial governor appointed to administer a province.","Satraps were imperial officials, not independent rulers. The extent of local autonomy and oversight varied across regions and reigns."],
@@ -120,6 +119,6 @@ $("restartBtn").addEventListener("click",()=>{if(!confirm("Restart the assessmen
 renderQuestion();
 </script></body></html>'''
 
-path = Path("/mnt/data/chronos_axis1.html")
+path = Path("/mnt/data/chronos_index_ready.html")
 path.write_text(html, encoding="utf-8")
-print(f"Created {path} ({path.stat().st_size:,} bytes)")
+print(f"Created the clean HTML file: {path.name} ({path.stat().st_size:,} bytes)")
