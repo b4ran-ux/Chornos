@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,324 +8,118 @@
 <meta name="theme-color" content="#171715">
 <title>CHRONOS — Historical Assessment</title>
 <style>
-:root{
-  --bg:#171715;--panel:#22221f;--panel2:#292923;--line:#49463b;
-  --text:#e8e1cf;--muted:#aaa28f;--gold:#b89a5a;--red:#9d5148;
-  --green:#78856a;--paper:#d9cfb8;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
-button{font:inherit}
-.wrap{max-width:900px;margin:0 auto;padding:24px 18px 56px}
-header{border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:24px}
+:root{--bg:#171715;--panel:#22221f;--panel2:#292923;--line:#49463b;--text:#e8e1cf;--muted:#aaa28f;--gold:#b89a5a;--red:#9d5148;--green:#78856a;--paper:#d9cfb8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}button{font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 56px}header{border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:24px}
 .kicker,.eyebrow,.meta,.smallcaps{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--gold)}
-.brand{font-size:clamp(34px,8vw,52px);letter-spacing:.12em;margin:8px 0 2px;font-weight:normal}
-.subtitle{color:var(--muted);font-size:14px;letter-spacing:.06em}
-.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.progress-shell{height:5px;background:#39382f;margin:18px 0 7px;border-radius:8px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
-.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif}
-.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0}
-.axis-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.axis-number{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.15em}
-h2{font-size:clamp(23px,5vw,32px);font-weight:normal;margin:7px 0 8px}
-.description{color:var(--muted);line-height:1.55;font-size:14px;max-width:650px}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.pill{font:10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted)}
-.case{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.statement{font-size:clamp(19px,4vw,25px);line-height:1.45;margin:0 0 24px}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:13px 5px;cursor:pointer;min-height:70px;transition:.15s}
-.choice span{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:5px}
-.choice:hover{border-color:var(--gold)}
-.choice.selected{border-color:var(--gold);background:#393426;box-shadow:inset 0 0 0 1px var(--gold)}
-.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
-button.action{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 16px;cursor:pointer}
-button.action.primary{background:var(--gold);border-color:var(--gold);color:#171715;font-weight:bold}
-button.action:hover:not(:disabled){filter:brightness(1.12)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.status{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:11px Arial,sans-serif;margin-top:15px}
-.status strong{color:var(--text);font-weight:normal}
-.hidden{display:none!important}
-.checkpoint{text-align:center}
-.checkpoint h2{margin-top:8px}
-.checkpoint p{color:var(--muted);line-height:1.6}
-.checkpoint .controls{justify-content:center}
-.axis-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:16px}
-.axis-item{border:1px solid var(--line);padding:12px;background:#20201d}
-.axis-item b{display:block;font-weight:normal;margin-bottom:5px}
-.axis-item small{font:11px Arial,sans-serif;color:var(--muted)}
-.result-axis{margin:22px 0}
-.result-label{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;margin-bottom:8px}
-.bar{height:9px;background:#454237;position:relative}
-.bar-fill{height:100%;background:var(--gold)}
-.bar-mid{position:absolute;left:50%;top:-4px;height:17px;width:1px;background:var(--paper);opacity:.7}
-.result-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:5px}
-.notice{border-left:2px solid var(--red);padding:10px 13px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}
-footer{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.08em;line-height:1.6}
+.brand{font-size:clamp(34px,8vw,52px);letter-spacing:.12em;margin:8px 0 2px;font-weight:normal}.subtitle{color:var(--muted);font-size:14px;letter-spacing:.06em}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.progress-shell{height:5px;background:#39382f;margin:18px 0 7px;border-radius:8px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif}.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0}
+.axis-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}.axis-number{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.15em}
+h2{font-size:clamp(23px,5vw,32px);font-weight:normal;margin:7px 0 8px}.description{color:var(--muted);line-height:1.55;font-size:14px;max-width:650px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{font:10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted)}
+.case{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}.statement{font-size:clamp(19px,4vw,25px);line-height:1.45;margin:0 0 24px}
+.question-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}.info-btn{border:1px solid var(--line);background:transparent;color:var(--gold);width:32px;height:32px;border-radius:50%;cursor:pointer;font: bold 16px Arial,sans-serif}
+.info-panel{border:1px solid var(--line);background:#1d1d1a;padding:15px 17px;margin:0 0 22px;line-height:1.55;color:var(--muted);font-size:13px}.info-panel h3{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}.info-panel ul{margin:7px 0 0;padding-left:19px}.info-panel li{margin:5px 0}.info-panel strong{color:var(--text);font-weight:normal}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:13px 5px;cursor:pointer;min-height:70px;transition:.15s}
+.choice span{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:5px}.choice:hover{border-color:var(--gold)}.choice.selected{border-color:var(--gold);background:#393426;box-shadow:inset 0 0 0 1px var(--gold)}
+.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}button.action{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 16px;cursor:pointer}
+button.action.primary{background:var(--gold);border-color:var(--gold);color:#171715;font-weight:bold}button.action:hover:not(:disabled){filter:brightness(1.12)}button:disabled{opacity:.35;cursor:not-allowed}
+.status{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:11px Arial,sans-serif;margin-top:15px}.status strong{color:var(--text);font-weight:normal}.hidden{display:none!important}
+.checkpoint{text-align:center}.checkpoint h2{margin-top:8px}.checkpoint p{color:var(--muted);line-height:1.6}.checkpoint .controls{justify-content:center}
+.axis-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:16px}.axis-item{border:1px solid var(--line);padding:12px;background:#20201d}.axis-item b{display:block;font-weight:normal;margin-bottom:5px}.axis-item small{font:11px Arial,sans-serif;color:var(--muted)}
+.result-axis{margin:22px 0}.result-label{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;margin-bottom:8px}.bar{height:9px;background:#454237;position:relative}.bar-fill{height:100%;background:var(--gold)}.bar-mid{position:absolute;left:50%;top:-4px;height:17px;width:1px;background:var(--paper);opacity:.7}.result-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:5px}
+.notice{border-left:2px solid var(--red);padding:10px 13px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.08em;line-height:1.6}
 @media(max-width:520px){.wrap{padding:16px 12px 40px}.scale{gap:5px}.choice{font-size:12px;min-height:66px;padding:10px 2px}.choice span{font-size:9px}.panel{padding:17px 14px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <div class="topline"><div class="kicker">Historical assessment project</div><div class="meta">Research prototype · Stage I</div></div>
-  <div class="brand">CHRONOS</div>
-  <div class="subtitle">A structured exploration of historical knowledge and interpretation</div>
-</header>
-
+<body><div class="wrap">
+<header><div class="topline"><div class="kicker">Historical assessment project</div><div class="meta">Research prototype · Stage I</div></div><div class="brand">CHRONOS</div><div class="subtitle">A structured exploration of historical knowledge and interpretation</div></header>
 <div id="assessment">
-  <div class="topline"><div class="eyebrow" id="overallLabel">Assessment progress</div><div class="meta" id="overallCount">0 / 243 answered</div></div>
-  <div class="progress-shell"><div class="progress-fill" id="overallFill"></div></div>
-  <div class="progress-caption"><span id="axesProgress">0 / 9 axes completed</span><span id="currentProgress">Axis 1 of 9</span></div>
-
-  <section class="panel" id="questionPanel">
-    <div class="axis-head">
-      <div>
-        <div class="axis-number" id="axisNumber">AXIS 01</div>
-        <h2 id="axisTitle">Political organization</h2>
-        <div class="description" id="axisDescription"></div>
-      </div>
-      <div class="pills"><span class="pill" id="axisAnswered">0 answered</span><span class="pill" id="axisSkipped">0 skipped</span><span class="pill" id="axisDepth">27 question pool</span></div>
-    </div>
-    <div style="border-top:1px solid var(--line);margin:22px 0 20px"></div>
-    <div class="case" id="caseLabel">Historical case · Placeholder</div>
-    <p class="statement" id="statement">Question placeholder.</p>
-    <div class="scale" id="scale"></div>
-    <div class="controls">
-      <button class="action" id="backBtn">← Previous</button>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="action" id="skipBtn">Skip question</button>
-        <button class="action primary" id="nextBtn" disabled>Next question →</button>
-      </div>
-    </div>
-    <div class="status"><span>Question <strong id="questionNumber">1 / 27</strong></span><span>Minimum: <strong>9 answers</strong></span><span>Skip allowance: <strong id="skipAllowance">18 remaining</strong></span></div>
-  </section>
-
-  <section class="panel checkpoint hidden" id="checkpointPanel">
-    <div class="eyebrow">Axis checkpoint</div>
-    <h2 id="checkpointTitle">A first assessment point has been reached.</h2>
-    <p id="checkpointText"></p>
-    <div class="controls">
-      <button class="action" id="finishAxisBtn">Finish this axis</button>
-      <button class="action primary" id="continueBtn">Continue →</button>
-    </div>
-  </section>
+<div class="topline"><div class="eyebrow">Assessment progress</div><div class="meta" id="overallCount">0 / 243 answered</div></div><div class="progress-shell"><div class="progress-fill" id="overallFill"></div></div>
+<div class="progress-caption"><span id="axesProgress">0 / 9 axes completed</span><span id="currentProgress">Axis 1 of 9</span></div>
+<section class="panel" id="questionPanel"><div class="axis-head"><div><div class="axis-number" id="axisNumber">AXIS 01</div><h2 id="axisTitle">Political organization</h2><div class="description" id="axisDescription"></div></div>
+<div class="pills"><span class="pill" id="axisAnswered">0 answered</span><span class="pill" id="axisSkipped">0 skipped</span><span class="pill">27 question pool</span></div></div>
+<div style="border-top:1px solid var(--line);margin:22px 0 20px"></div><div class="case" id="caseLabel"></div>
+<div class="question-tools"><span class="eyebrow">Historical statement</span><button class="info-btn" id="infoBtn" aria-label="Show historical context" aria-expanded="false">i</button></div>
+<div class="info-panel hidden" id="infoPanel" aria-live="polite"></div>
+<p class="statement" id="statement"></p><div class="scale" id="scale"></div>
+<div class="controls"><button class="action" id="backBtn">← Previous</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="action" id="skipBtn">Skip question</button><button class="action primary" id="nextBtn" disabled>Next question →</button></div></div>
+<div class="status"><span>Question <strong id="questionNumber">1 / 27</strong></span><span>Minimum: <strong>9 answers</strong></span><span>Skip allowance: <strong id="skipAllowance">18 remaining</strong></span></div></section>
+<section class="panel checkpoint hidden" id="checkpointPanel"><div class="eyebrow">Axis checkpoint</div><h2 id="checkpointTitle"></h2><p id="checkpointText"></p><div class="controls"><button class="action" id="finishAxisBtn">Finish this axis</button><button class="action primary" id="continueBtn">Continue →</button></div></section></div>
+<section class="panel hidden" id="axisOverview"><div class="eyebrow">Axis overview</div><h2>Assessment complete</h2><p class="description">All nine axes have been completed. Results show the average of answered questions on each axis and the number of answers used.</p><div class="axis-list" id="overviewList"></div><div class="controls"><button class="action primary" id="showResultsBtn">View results →</button></div></section>
+<section class="panel hidden" id="resultsPanel"><div class="eyebrow">CHRONOS · Results dossier</div><h2>Your assessment profile</h2><p class="description">Each axis is calculated independently. The centre represents a neutral average; the ends represent the two stated orientations. Coverage indicates how many answers contributed to each score.</p><div id="results"></div><div class="notice">Axis 1 contains the first researched question bank. Axes 2–9 are still placeholders. This prototype is not a definitive measure of historical expertise or political identity.</div><div class="controls"><button class="action" id="restartBtn">Restart assessment</button></div></section>
+<footer>CHRONOS · HISTORICAL ARCHIVE / ANALYTICAL PROFILE<br>Axis 1 question bank populated · Historical entity comparisons are not yet populated.</footer>
 </div>
-
-<section class="panel hidden" id="axisOverview">
-  <div class="eyebrow">Axis overview</div>
-  <h2>Assessment complete</h2>
-  <p class="description">All nine axes have been completed. Your results below show the average of your answered questions on each axis, alongside the number of answers used.</p>
-  <div class="axis-list" id="overviewList"></div>
-  <div class="controls"><button class="action primary" id="showResultsBtn">View results →</button></div>
-</section>
-
-<section class="panel hidden" id="resultsPanel">
-  <div class="eyebrow">CHRONOS · Results dossier</div>
-  <h2>Your assessment profile</h2>
-  <p class="description">Each axis is calculated independently. The centre represents a neutral average; the left and right ends represent the two stated orientations. Coverage indicates how many answers contributed to each score.</p>
-  <div id="results"></div>
-  <div class="notice">This is a prototype profile, not a definitive measure of historical expertise or political identity. The current question texts are placeholders and must be replaced with researched, balanced historical questions before the assessment is used publicly.</div>
-  <div class="controls"><button class="action" id="restartBtn">Restart assessment</button></div>
-</section>
-
-<footer>CHRONOS · HISTORICAL ARCHIVE / ANALYTICAL PROFILE<br>Prototype mechanics only. Historical question bank and entity comparisons are not yet populated.</footer>
-</div>
-
 <script>
 "use strict";
-const MIN_ANSWERS = 9;
-const MAX_SKIPS = 18;
-const CHECKPOINTS = [9,18,27];
-
-const AXES = [
- {title:"Political organization",left:"Decentralization",right:"Centralization",description:"How decision-making authority, administration and local autonomy are organized."},
- {title:"Military organization",left:"Decentralized forces",right:"Centralized forces",description:"How armed institutions are structured, governed and coordinated. This axis concerns historical organization, not tactics."},
- {title:"Economic organization",left:"Market direction",right:"State direction",description:"How production, distribution, ownership and economic decisions are coordinated."},
- {title:"Social organization",left:"Egalitarianism",right:"Hierarchy",description:"How status, authority, rights and social distinctions are structured."},
- {title:"Religious organization",left:"Secular separation",right:"Religious-political integration",description:"How religious institutions and beliefs relate to political authority and public institutions."},
- {title:"Cultural organization",left:"Cultural autonomy",right:"Cultural standardization",description:"How cultural differences, languages and regional identities are treated within a political order."},
- {title:"Colonialism & imperialism",left:"Anti-imperialism",right:"Expansionism",description:"How a state or movement approaches external domination, territorial expansion and sovereignty."},
- {title:"Political transformation",left:"Preservation",right:"Revolution",description:"How a movement or administration approaches continuity, reform and fundamental political change."},
- {title:"International relations",left:"International cooperation",right:"Unilateralism",description:"How political actors approach diplomacy, alliances, shared institutions and independent action."}
+const MIN_ANSWERS=9,MAX_SKIPS=18,CHECKPOINTS=[9,18,27];
+const AXES=[
+{title:"Political organization",left:"Decentralization",right:"Centralization",description:"How decision-making authority, administration and local autonomy are organized."},
+{title:"Military organization",left:"Decentralized forces",right:"Centralized forces",description:"How armed institutions are structured, governed and coordinated. This axis concerns historical organization, not tactics."},
+{title:"Economic organization",left:"Market direction",right:"State direction",description:"How production, distribution, ownership and economic decisions are coordinated."},
+{title:"Social organization",left:"Egalitarianism",right:"Hierarchy",description:"How status, authority, rights and social distinctions are structured."},
+{title:"Religious organization",left:"Secular separation",right:"Religious-political integration",description:"How religious institutions and beliefs relate to political authority and public institutions."},
+{title:"Cultural organization",left:"Cultural autonomy",right:"Cultural standardization",description:"How cultural differences, languages and regional identities are treated within a political order."},
+{title:"Colonialism & imperialism",left:"Anti-imperialism",right:"Expansionism",description:"How a state or movement approaches external domination, territorial expansion and sovereignty."},
+{title:"Political transformation",left:"Preservation",right:"Revolution",description:"How a movement or administration approaches continuity, reform and fundamental political change."},
+{title:"International relations",left:"International cooperation",right:"Unilateralism",description:"How political actors approach diplomacy, alliances, shared institutions and independent action."}
 ];
-
-// Placeholder records establish the full 27-question structure per axis.
-// Replace these with researched questions and historical case references later.
-const QUESTION_BANK = AXES.map((axis, axisIndex) =>
- Array.from({length:27}, (_, questionIndex) => ({
-   caseName:`Research case ${String(axisIndex+1).padStart(2,"0")}.${String(questionIndex+1).padStart(2,"0")}`,
-   statement:`[Question placeholder ${questionIndex+1} of 27] A researched historical statement about ${axis.title.toLowerCase()} will appear here.`
- }))
-);
-
-let currentAxis = 0;
-let currentQuestion = 0;
-let answers = AXES.map(() => Array(27).fill(null));
-let skipped = AXES.map(() => Array(27).fill(false));
-let finished = AXES.map(() => false);
-let checkpointOpen = false;
-
-const $ = id => document.getElementById(id);
-const scaleOptions = [
- {label:"Strongly disagree",value:-1,short:"−1"},
- {label:"Disagree",value:-0.5,short:"−0.5"},
- {label:"Neutral",value:0,short:"0"},
- {label:"Agree",value:0.5,short:"+0.5"},
- {label:"Strongly agree",value:1,short:"+1"}
-];
-function countAnswered(axis){return answers[axis].filter(v=>v!==null).length}
-function countSkipped(axis){return skipped[axis].filter(Boolean).length}
-function totalAnswered(){return answers.reduce((sum,a)=>sum+a.filter(v=>v!==null).length,0)}
-function totalFinished(){return finished.filter(Boolean).length}
-function nextUnseenQuestion(axis,start=0){
- for(let i=Math.max(0,start);i<27;i++) if(answers[axis][i]===null&&!skipped[axis][i]) return i;
- for(let i=0;i<Math.max(0,start);i++) if(answers[axis][i]===null&&!skipped[axis][i]) return i;
- return -1;
-}
-function updateProgress(){
- const total=totalAnswered();
- $("overallCount").textContent=`${total} / 243 answered`;
- $("overallFill").style.width=`${total/243*100}%`;
- $("axesProgress").textContent=`${totalFinished()} / 9 axes completed`;
- $("currentProgress").textContent=`Axis ${Math.min(currentAxis+1,9)} of 9`;
-}
-function renderQuestion(){
- checkpointOpen=false;
- $("questionPanel").classList.remove("hidden");
- $("checkpointPanel").classList.add("hidden");
- const axis=AXES[currentAxis], question=QUESTION_BANK[currentAxis][currentQuestion];
- $("axisNumber").textContent=`AXIS ${String(currentAxis+1).padStart(2,"0")}`;
- $("axisTitle").textContent=axis.title;
- $("axisDescription").textContent=axis.description;
- $("axisAnswered").textContent=`${countAnswered(currentAxis)} answered`;
- $("axisSkipped").textContent=`${countSkipped(currentAxis)} skipped`;
- $("axisDepth").textContent="27 question pool";
- $("caseLabel").textContent=`Historical case · ${question.caseName}`;
- $("statement").textContent=question.statement;
- $("questionNumber").textContent=`${currentQuestion+1} / 27`;
- $("skipAllowance").textContent=`${MAX_SKIPS-countSkipped(currentAxis)} remaining`;
- $("backBtn").disabled=currentQuestion===0;
- $("skipBtn").disabled=answers[currentAxis][currentQuestion]!==null||skipped[currentAxis][currentQuestion]||countSkipped(currentAxis)>=MAX_SKIPS;
- $("nextBtn").disabled=answers[currentAxis][currentQuestion]===null;
- const scale=$("scale");scale.innerHTML="";
- scaleOptions.forEach(option=>{
-  const button=document.createElement("button");
-  button.className="choice"+(answers[currentAxis][currentQuestion]===option.value?" selected":"");
-  button.innerHTML=`${option.short}<span>${option.label}</span>`;
-  button.setAttribute("aria-label",option.label);
-  button.addEventListener("click",()=>{
-   answers[currentAxis][currentQuestion]=option.value;
-   renderQuestion();
-   if(CHECKPOINTS.includes(countAnswered(currentAxis))) showCheckpoint();
-  });
-  scale.appendChild(button);
- });
- updateProgress();
-}
-function showCheckpoint(){
- checkpointOpen=true;
- $("questionPanel").classList.add("hidden");
- $("checkpointPanel").classList.remove("hidden");
- const n=countAnswered(currentAxis);
- $("checkpointTitle").textContent=n===27?"All 27 questions answered":`${n} answers completed`;
- $("checkpointText").textContent=n===9
-  ?"You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers."
-  :n===18
-   ?"You can finish this axis with 18 answers or continue to the full 27-question depth."
-   :"You have completed all 27 questions for this axis. Finish this axis to continue.";
- $("finishAxisBtn").disabled=n<MIN_ANSWERS;
- $("continueBtn").disabled=n>=27;
- $("continueBtn").textContent=n>=27?"Maximum reached":"Continue to next checkpoint →";
-}
-function finishCurrentAxis(){
- if(countAnswered(currentAxis)<MIN_ANSWERS){alert("Please answer at least 9 questions in this axis before finishing.");return}
- finished[currentAxis]=true;
- if(currentAxis<8){
-  currentAxis++;
-  currentQuestion=nextUnseenQuestion(currentAxis,0);
-  renderQuestion();
- }else{
-  $("assessment").classList.add("hidden");
-  $("axisOverview").classList.remove("hidden");
-  renderOverview();
- }
-}
-$("nextBtn").addEventListener("click",()=>{
- if(answers[currentAxis][currentQuestion]===null)return;
- const answered=countAnswered(currentAxis);
- if(CHECKPOINTS.includes(answered)){showCheckpoint();return}
- const next=nextUnseenQuestion(currentAxis,currentQuestion+1);
- if(next===-1){
-  if(answered>=MIN_ANSWERS)showCheckpoint();
-  else alert("Please answer at least 9 questions in this axis before finishing.");
- }else{currentQuestion=next;renderQuestion()}
-});
-$("skipBtn").addEventListener("click",()=>{
- if(countSkipped(currentAxis)>=MAX_SKIPS){alert("You have reached the maximum of 18 skipped questions in this axis.");return}
- if(answers[currentAxis][currentQuestion]!==null)return;
- skipped[currentAxis][currentQuestion]=true;
- const next=nextUnseenQuestion(currentAxis,currentQuestion+1);
- if(next===-1){
-  if(countAnswered(currentAxis)>=MIN_ANSWERS)showCheckpoint();
-  else alert("You have skipped 18 questions. Answer at least 9 of the remaining questions to finish this axis.");
- }else{currentQuestion=next;renderQuestion()}
-});
-$("backBtn").addEventListener("click",()=>{
- for(let i=currentQuestion-1;i>=0;i--){
-  if(!skipped[currentAxis][i]){currentQuestion=i;renderQuestion();return}
- }
-});
+// Info panels provide terminology and context only; they do not suggest an answer.
+const AXIS1=[
+["Roman Republic","The political authority in the Roman Republic was distributed among magistrates, the Senate and popular assemblies, although these institutions did not possess equal political influence.","Magistrates: elected officials who held executive and judicial responsibilities. Senate: an influential council of senior citizens, especially former magistrates. Popular assemblies: citizen gatherings that voted on laws and elected officials.","The Republic developed over centuries. Political participation was restricted by status, citizenship and gender, and elite influence remained substantial."],
+["Achaemenid Persian Empire","The Achaemenid Empire combined royal authority with regional administration through satrapies, allowing local governors to exercise substantial responsibilities.","Satrapy: an administrative province. Satrap: an imperial governor appointed to administer a province.","Satraps were imperial officials, not independent rulers. The extent of local autonomy and oversight varied across regions and reigns."],
+["Holy Roman Empire under Charles IV (1346–1378)","The Golden Bull of 1356 formalized the rights of the seven prince-electors, strengthening their constitutional position and securing important privileges within the Holy Roman Empire.","Golden Bull: the 1356 imperial law regulating royal elections and elector privileges. Prince-electors: leading princes entitled to elect the King of the Romans. Constitutional position: formally recognized rights within the political order.","The Empire was a layered political structure in which emperors, princes, ecclesiastical authorities and cities held different rights."],
+["Aztec Triple Alliance (1428–1521)","The Aztec Empire generally relied on indirect political control of conquered territories rather than replacing every local government with direct imperial administration.","Triple Alliance: the alliance of Tenochtitlan, Texcoco and Tlacopan. Tribute: goods or resources demanded from subordinate communities. Local rulers: authorities who often remained in place under imperial dominance.","The alliance expanded through warfare, diplomacy and tribute relationships. The three members did not always exercise equal influence; Tenochtitlan became dominant."],
+["Mali Empire under Mansa Musa (c. 1312–1337)","The Mali Empire maintained its authority over a vast territory through a combination of central royal power, provincial governors and local rulers.","Mansa: a title used by the ruler of Mali. Provincial governor: an official administering a region. Local ruler: an authority who governed a community or territory within the wider empire.","Provincial administration varied. Some regions retained established dynasties, while others were governed by appointed officials; the imperial heartland was more directly controlled."],
+["Byzantine Empire under Justinian I (527–565)","Justinian's administrative reforms sought to strengthen imperial control over provincial administration and reduce the dependence of provincial officials on local elites.","Provincial administration: government of territories outside the capital. Imperial officials: officeholders appointed within the emperor's administration.","Justinian's reforms formed part of wider legal, fiscal and military changes. Their implementation and long-term effects differed between provinces."],
+["Arsacid Kingdom of Armenia (52–428 CE)","The Arsacid kings of Armenia governed alongside powerful hereditary noble families, known as nakharars, whose control over land, military forces and hereditary offices limited the monarchy's ability to centralize political authority.","Arsacid dynasty: the ruling house of Armenia during this period. Nakharars: hereditary noble houses with major territorial and political influence. Hereditary office: a position transmitted within a family.","Armenia's position between the Roman and Sasanian empires shaped its politics. Royal authority depended on relationships with powerful noble houses."],
+["Sasanian Empire (224–651 CE)","The Sasanian monarchy maintained a centralized imperial administration while relying on powerful aristocratic families, whose control over land, hereditary offices and regional resources could constrain royal authority.","Sasanian monarchy: the Iranian imperial dynasty ruling from 224 to 651. Aristocracy: privileged landholding and noble families. Central administration: institutions operating under the authority of the monarch.","Royal authority and aristocratic influence changed across the dynasty. The balance depended on the ruler, court politics and regional conditions."],
+["Joseon Dynasty of Korea (1392–1897)","The Joseon Dynasty maintained a highly centralized monarchy in which the king governed through a Confucian bureaucratic system staffed by officials selected largely through civil service examinations.","Confucian bureaucracy: administration shaped by Confucian political and ethical principles. Civil service examinations: formal examinations used to recruit officials, especially from the yangban elite.","Examinations were an important route into office, but access was socially restricted and elite family status continued to matter."],
+["Inca Empire (15th–early 16th century)","Although the Inca Empire relied on local rulers to administer many communities, its hierarchical provincial administration allowed the central government in Cusco to exercise considerable control over its territories.","Cusco: the imperial capital. Provincial administration: organization of territories outside the capital. Local rulers: leaders incorporated into imperial administration.","The empire used roads, officials, labour obligations and local elites to govern a large and diverse territory. Practices differed between regions."],
+["Tokugawa Japan (1603–1868)","The Tokugawa shogunate controlled the daimyo through regulations, political obligations and the alternate-attendance system (sankin-kōtai), while allowing them to administer their own domains.","Shogunate: government headed by the shogun. Daimyo: powerful territorial lords. Sankin-kōtai: system requiring daimyo to spend alternating periods in Edo and their domains.","The Tokugawa order combined national military-political authority with domain administration by daimyo under shogunal regulation."],
+["Free Imperial Cities of the Holy Roman Empire (medieval period)","Free Imperial Cities possessed extensive rights of self-government within the Holy Roman Empire, allowing their councils to manage local administration, taxation and legal affairs independently of territorial princes.","Free Imperial Cities: cities directly subordinate to the emperor rather than a territorial prince. Municipal autonomy: the ability of a city to govern its internal affairs. Council: a city's governing body.","Privileges varied between cities. They remained part of the wider imperial legal and political structure and were not fully sovereign modern states."],
+["Venetian Republic (after 1297)","Although the Venetian Republic distributed governmental responsibilities among several councils and elected officials, political authority remained concentrated within a hereditary patrician elite that excluded most of the population from participation.","Serrata (1297): political changes that helped consolidate established patrician families' dominance in the Great Council. Patrician elite: privileged families dominating Venetian political institutions. Great Council: the central political body of the Republic.","Venice had several councils and magistracies, but participation in its highest political institutions was restricted."],
+["Old Swiss Confederacy (14th–15th centuries)","The Old Swiss Confederacy expanded through a network of alliances between autonomous cantons, whose representatives met in the Tagsatzung to coordinate common affairs while retaining substantial local authority.","Autonomous cantons: members retaining their own governments. Tagsatzung: assembly where canton representatives coordinated common affairs. Subject territories: areas controlled by one or more cantons without equivalent independence.","The Confederacy was not a centralized state. Its members varied in status, and some territories were governed jointly or as dependencies."],
+["Kingdom of Kongo (15th–17th centuries)","The Kingdom of Kongo maintained a central monarchy while relying on provincial governors and local authorities to administer its territories.","Manikongo: title used by the king of Kongo. Province: a territorial division administered under the monarchy. Provincial governor: an authority responsible for a region.","The kingdom's central authority depended on relations with provincial elites. The degree of royal control could vary over time and between regions."],
+["Polish–Lithuanian Commonwealth (1569–1795)","The Polish–Lithuanian Commonwealth combined an elected monarchy with the Sejm, where representatives of the nobility exercised substantial legislative authority and could restrict royal decisions.","Sejm: the Commonwealth's parliament. Elective monarchy: a monarchy in which the ruler was chosen through an election. Nobility: the legally privileged szlachta estate.","The Commonwealth combined the Crown of the Kingdom of Poland and the Grand Duchy of Lithuania, which retained distinct institutions and administration."],
+["Ottoman Empire under Suleiman I (1520–1566)","Under Suleiman I, the Ottoman Empire maintained a hierarchical imperial administration in which appointed officials and provincial governors exercised authority within a political and legal framework established by the sultan.","Sultan: the Ottoman sovereign. Provincial governor: an appointed administrator of an imperial province. Imperial administration: central and regional institutions governing the empire.","The Ottoman system combined central appointments and legal frameworks with regional variation and delegated authority."],
+["Dutch Republic (1588–1795)","The Dutch Republic operated through the States General, where representatives of its provinces coordinated common affairs, while each province retained its own government and substantial control over domestic matters.","States General: the central assembly of the Republic. Provinces: constituent political units with their own institutions. Provincial sovereignty: the substantial authority retained by each province.","The Republic was a confederation. Holland was especially influential economically and politically, although decisions required cooperation among provinces."],
+["Makhnovshchina (1918–1921)","The Makhnovshchina organized political participation through local soviets and assemblies, whose delegates attended regional congresses that coordinated decisions across the movement's territory.","Local soviets: councils intended to represent workers and peasants in local political affairs. Regional congresses: gatherings of delegates representing local communities and organizations. Delegate: a representative sent by a group.","The movement operated during the Russian Civil War. Its political institutions faced disruption from military conflict, changing territorial control and shortages."],
+["Haudenosaunee Confederacy","The Haudenosaunee Confederacy coordinated political decisions through a Grand Council representing its member nations, while allowing each nation to retain authority over its internal affairs.","Grand Council: governing council representing member nations. Consensus: a decision-making process in which agreement is sought among participants. Great Law of Peace: the constitutional and legal tradition governing the Confederacy.","The Confederacy's founding chronology is debated. Its political traditions and institutions developed over time and should not be reduced to a modern state model."],
+["German Confederation (1815–1866)","Although the German Confederation established a common diplomatic and political assembly, its member states retained extensive sovereignty, preventing the Confederation from exercising centralized authority over Germany as a whole.","German Confederation: an association of German states established in 1815. Federal Assembly (Bundesversammlung): the confederal body meeting in Frankfurt. Sovereignty: supreme political authority within a territory.","The Confederation coordinated matters among member states but did not create a unified national government or a single sovereign German state."],
+["Soviet Union under Stalin (1928–1953)","Under Stalin, political decision-making became increasingly concentrated in the leadership of the Communist Party and ultimately in Stalin himself, while the governments of the constituent Soviet republics remained subordinate to the central party leadership.","Communist Party: the ruling political party. Constituent republics: the union republics formally making up the USSR. Party leadership: senior bodies directing party policy and political decisions.","The Soviet constitution formally recognized union republics, but actual political power was highly concentrated in the central party leadership."],
+["Paris Commune (1871)","The Paris Commune established an elected governing council and specialized commissions, while advocating recallable representatives and greater political autonomy for Parisian neighbourhoods.","Commune: a local governing body. Recallable representative: an elected delegate who can be removed before the end of a term. Commission: a body assigned responsibility for a specific area of administration.","The Commune governed Paris for a brief period in 1871. Its institutions and political programme should be distinguished from proposals that were not fully implemented."],
+["Georgian monarchy and Bagratid unification (888–1008)","Between the restoration of the Georgian kingship in 888 and the unification under Bagrat III in 1008, the Bagratid dynasty gradually consolidated royal authority over several Georgian principalities and kingdoms.","Bagratid dynasty: the royal family that played a central role in Georgian unification. Principality: a territory ruled by a prince. Unification: the consolidation of separate political territories under one monarch.","Adarnase IV restored the Georgian kingship in 888. Bagrat III's accession in 1008 marks the conventional beginning of the unified Kingdom of Georgia."],
+["Kievan Rus' (10th–11th centuries)","Kievan Rus' consisted of several princely centers connected through dynastic relationships, with regional princes exercising considerable authority over their territories.","Rurikid dynasty: the ruling dynasty whose members governed different Rus' principalities. Grand Prince of Kyiv: the senior ruler associated with the political center of Kyiv. Dynastic succession: the transfer of political authority within a ruling family.","Kievan Rus' was a network of related principalities rather than a uniformly administered territorial state. The balance among princes shifted over time."],
+["Visigothic Kingdom of Toledo (507–711)","The Visigothic monarchy exercised central authority through royal institutions while depending on cooperation with powerful aristocratic families and bishops, who influenced royal succession and political decisions.","Visigothic monarchy: the kingship governing much of the Iberian Peninsula after the fall of the Western Roman Empire. Aristocracy: powerful noble families. Bishops: senior Christian clergy with religious and political influence.","Kings worked with aristocratic and ecclesiastical elites. Royal succession was formally elective in principle, though powerful families strongly influenced outcomes."],
+["Icelandic Commonwealth (930–1262)","The Icelandic Commonwealth organized common legal and political affairs through the Alþingi, where chieftains gathered to establish laws and address disputes, while political authority remained distributed among local chieftaincies.","Goðar: chieftains who held political authority through their chieftaincies. Alþingi: the national assembly established in 930. Goðorð: a chieftaincy, the political institution through which a goði exercised authority.","The Commonwealth lacked a centralized executive government. Iceland accepted Norwegian royal authority in 1262–1264."]
+].map(([caseName,statement,terms,context])=>({caseName,statement,info:`<h3>Terminology</h3><p>${terms.replaceAll(". ",".</p><p>")}</p><h3>Historical context</h3><p>${context}</p>`}));
+const QUESTION_BANK=AXES.map((axis,i)=>i===0?AXIS1:Array.from({length:27},(_,j)=>({caseName:`Research case ${i+1}.${j+1}`,statement:`[Question placeholder ${j+1} of 27] A researched historical statement about ${axis.title.toLowerCase()} will appear here.`,info:"<h3>Historical information</h3><p>This question has not yet been researched and populated.</p>"})));
+let currentAxis=0,currentQuestion=0,answers=AXES.map(()=>Array(27).fill(null)),skipped=AXES.map(()=>Array(27).fill(false)),finished=AXES.map(()=>false);
+const $=id=>document.getElementById(id);
+const scaleOptions=[{label:"Strongly disagree",value:-1,short:"−1"},{label:"Disagree",value:-.5,short:"−0.5"},{label:"Neutral",value:0,short:"0"},{label:"Agree",value:.5,short:"+0.5"},{label:"Strongly agree",value:1,short:"+1"}];
+function countAnswered(a){return answers[a].filter(v=>v!==null).length}function countSkipped(a){return skipped[a].filter(Boolean).length}function totalAnswered(){return answers.reduce((s,a)=>s+a.filter(v=>v!==null).length,0)}function totalFinished(){return finished.filter(Boolean).length}
+function nextUnseenQuestion(a,start=0){for(let i=Math.max(0,start);i<27;i++)if(answers[a][i]===null&&!skipped[a][i])return i;for(let i=0;i<Math.max(0,start);i++)if(answers[a][i]===null&&!skipped[a][i])return i;return -1}
+function updateProgress(){let n=totalAnswered();$("overallCount").textContent=`${n} / 243 answered`;$("overallFill").style.width=`${n/243*100}%`;$("axesProgress").textContent=`${totalFinished()} / 9 axes completed`;$("currentProgress").textContent=`Axis ${Math.min(currentAxis+1,9)} of 9`}
+function renderQuestion(){ $("questionPanel").classList.remove("hidden");$("checkpointPanel").classList.add("hidden");let axis=AXES[currentAxis],q=QUESTION_BANK[currentAxis][currentQuestion];$("axisNumber").textContent=`AXIS ${String(currentAxis+1).padStart(2,"0")}`;$("axisTitle").textContent=axis.title;$("axisDescription").textContent=axis.description;$("axisAnswered").textContent=`${countAnswered(currentAxis)} answered`;$("axisSkipped").textContent=`${countSkipped(currentAxis)} skipped`;$("caseLabel").textContent=`Historical case · ${q.caseName}`;$("statement").textContent=q.statement;$("questionNumber").textContent=`${currentQuestion+1} / 27`;$("skipAllowance").textContent=`${MAX_SKIPS-countSkipped(currentAxis)} remaining`;$("backBtn").disabled=currentQuestion===0;$("skipBtn").disabled=answers[currentAxis][currentQuestion]!==null||skipped[currentAxis][currentQuestion]||countSkipped(currentAxis)>=MAX_SKIPS;$("nextBtn").disabled=answers[currentAxis][currentQuestion]===null;
+$("infoPanel").innerHTML=q.info;$("infoPanel").classList.add("hidden");$("infoBtn").setAttribute("aria-expanded","false");
+let scale=$("scale");scale.innerHTML="";scaleOptions.forEach(o=>{let b=document.createElement("button");b.className="choice"+(answers[currentAxis][currentQuestion]===o.value?" selected":"");b.innerHTML=`${o.short}<span>${o.label}</span>`;b.setAttribute("aria-label",o.label);b.addEventListener("click",()=>{answers[currentAxis][currentQuestion]=o.value;renderQuestion();if(CHECKPOINTS.includes(countAnswered(currentAxis)))showCheckpoint()});scale.appendChild(b)});updateProgress()}
+function showCheckpoint(){$("questionPanel").classList.add("hidden");$("checkpointPanel").classList.remove("hidden");let n=countAnswered(currentAxis);$("checkpointTitle").textContent=n===27?"All 27 questions answered":`${n} answers completed`;$("checkpointText").textContent=n===9?"You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers.":n===18?"You can finish this axis with 18 answers or continue to the full 27-question depth.":"You have completed all 27 questions for this axis. Finish this axis to continue.";$("finishAxisBtn").disabled=n<MIN_ANSWERS;$("continueBtn").disabled=n>=27;$("continueBtn").textContent=n>=27?"Maximum reached":"Continue to next checkpoint →"}
+function finishCurrentAxis(){if(countAnswered(currentAxis)<MIN_ANSWERS){alert("Please answer at least 9 questions in this axis before finishing.");return}finished[currentAxis]=true;if(currentAxis<8){currentAxis++;currentQuestion=nextUnseenQuestion(currentAxis,0);renderQuestion()}else{$("assessment").classList.add("hidden");$("axisOverview").classList.remove("hidden");renderOverview()}}
+$("infoBtn").addEventListener("click",()=>{let p=$("infoPanel"),open=p.classList.contains("hidden");p.classList.toggle("hidden");$("infoBtn").setAttribute("aria-expanded",String(open))});
+$("nextBtn").addEventListener("click",()=>{if(answers[currentAxis][currentQuestion]===null)return;let n=countAnswered(currentAxis);if(CHECKPOINTS.includes(n)){showCheckpoint();return}let next=nextUnseenQuestion(currentAxis,currentQuestion+1);if(next===-1){if(n>=MIN_ANSWERS)showCheckpoint();else alert("Please answer at least 9 questions in this axis before finishing.");}else{currentQuestion=next;renderQuestion()}});
+$("skipBtn").addEventListener("click",()=>{if(countSkipped(currentAxis)>=MAX_SKIPS){alert("You have reached the maximum of 18 skipped questions in this axis.");return}if(answers[currentAxis][currentQuestion]!==null)return;skipped[currentAxis][currentQuestion]=true;let next=nextUnseenQuestion(currentAxis,currentQuestion+1);if(next===-1){if(countAnswered(currentAxis)>=MIN_ANSWERS)showCheckpoint();else alert("You have skipped 18 questions. Answer at least 9 of the remaining questions to finish this axis.");}else{currentQuestion=next;renderQuestion()}});
+$("backBtn").addEventListener("click",()=>{for(let i=currentQuestion-1;i>=0;i--)if(!skipped[currentAxis][i]){currentQuestion=i;renderQuestion();return}});
 $("finishAxisBtn").addEventListener("click",finishCurrentAxis);
-$("continueBtn").addEventListener("click",()=>{
- const n=countAnswered(currentAxis);
- if(n>=27)return;
- const next=nextUnseenQuestion(currentAxis,currentQuestion+1);
- if(next===-1){showCheckpoint();return}
- currentQuestion=next;renderQuestion();
-});
-function renderOverview(){
- const list=$("overviewList");list.innerHTML="";
- AXES.forEach((axis,i)=>{
-  const item=document.createElement("div");item.className="axis-item";
-  item.innerHTML=`<b>${String(i+1).padStart(2,"0")} · ${axis.title}</b><small>${countAnswered(i)} / 27 answers · ${countSkipped(i)} skipped</small>`;
-  list.appendChild(item);
- });
- updateProgress();
-}
-$("showResultsBtn").addEventListener("click",()=>{
- $("axisOverview").classList.add("hidden");$("resultsPanel").classList.remove("hidden");renderResults();
-});
-function renderResults(){
- const container=$("results");container.innerHTML="";
- AXES.forEach((axis,i)=>{
-  const vals=answers[i].filter(v=>v!==null);
-  const mean=vals.reduce((a,b)=>a+b,0)/vals.length;
-  const score=(mean+1)*4.5;
-  const row=document.createElement("div");row.className="result-axis";
-  const label=document.createElement("div");label.className="result-label";
-  label.innerHTML=`<span>${String(i+1).padStart(2,"0")} · ${axis.title}</span><strong>${score.toFixed(1)} / 9</strong>`;
-  const ends=document.createElement("div");ends.className="result-label";
-  ends.innerHTML=`<span>${axis.left}</span><span>${axis.right}</span>`;
-  const bar=document.createElement("div");bar.className="bar";
-  const fill=document.createElement("div");fill.className="bar-fill";fill.style.width=`${score/9*100}%`;
-  const mid=document.createElement("div");mid.className="bar-mid";
-  bar.append(fill,mid);
-  const note=document.createElement("div");note.className="result-note";note.textContent=`Coverage: ${vals.length} / 27 answers`;
-  row.append(label,ends,bar,note);container.appendChild(row);
- });
-}
-$("restartBtn").addEventListener("click",()=>{
- if(!confirm("Restart the assessment? All current answers will be cleared."))return;
- currentAxis=0;currentQuestion=0;
- answers=AXES.map(()=>Array(27).fill(null));
- skipped=AXES.map(()=>Array(27).fill(false));
- finished=AXES.map(()=>false);
- $("resultsPanel").classList.add("hidden");$("axisOverview").classList.add("hidden");$("assessment").classList.remove("hidden");
- renderQuestion();
-});
+$("continueBtn").addEventListener("click",()=>{if(countAnswered(currentAxis)>=27)return;let n=nextUnseenQuestion(currentAxis,currentQuestion+1);if(n===-1){showCheckpoint();return}currentQuestion=n;renderQuestion()});
+function renderOverview(){let list=$("overviewList");list.innerHTML="";AXES.forEach((a,i)=>{let item=document.createElement("div");item.className="axis-item";item.innerHTML=`<b>${String(i+1).padStart(2,"0")} · ${a.title}</b><small>${countAnswered(i)} / 27 answers · ${countSkipped(i)} skipped</small>`;list.appendChild(item)});updateProgress()}
+$("showResultsBtn").addEventListener("click",()=>{$("axisOverview").classList.add("hidden");$("resultsPanel").classList.remove("hidden");renderResults()});
+function renderResults(){let c=$("results");c.innerHTML="";AXES.forEach((a,i)=>{let vals=answers[i].filter(v=>v!==null);if(!vals.length)return;let mean=vals.reduce((x,y)=>x+y,0)/vals.length,score=(mean+1)*4.5,row=document.createElement("div");row.className="result-axis";let label=document.createElement("div");label.className="result-label";label.innerHTML=`<span>${String(i+1).padStart(2,"0")} · ${a.title}</span><strong>${score.toFixed(1)} / 9</strong>`;let ends=document.createElement("div");ends.className="result-label";ends.innerHTML=`<span>${a.left}</span><span>${a.right}</span>`;let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("div");fill.className="bar-fill";fill.style.width=`${score/9*100}%`;let mid=document.createElement("div");mid.className="bar-mid";bar.append(fill,mid);let note=document.createElement("div");note.className="result-note";note.textContent=`Coverage: ${vals.length} / 27 answers`;row.append(label,ends,bar,note);c.appendChild(row)})}
+$("restartBtn").addEventListener("click",()=>{if(!confirm("Restart the assessment? All current answers will be cleared."))return;currentAxis=0;currentQuestion=0;answers=AXES.map(()=>Array(27).fill(null));skipped=AXES.map(()=>Array(27).fill(false));finished=AXES.map(()=>false);$("resultsPanel").classList.add("hidden");$("axisOverview").classList.add("hidden");$("assessment").classList.remove("hidden");renderQuestion()});
 renderQuestion();
-</script>
-</body>
-</html>
+</script></body></html>'''
+
+path = Path("/mnt/data/chronos_axis1.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
