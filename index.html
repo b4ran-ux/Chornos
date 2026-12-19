@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRONOS — Historical Positions Index</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101713;
+  color: #e8e5d8;
+  font-family: Georgia, serif;
+}
+header {
+  text-align: center;
+  padding: 48px 20px 30px;
+  border-bottom: 1px solid #59634b;
+}
+h1 {
+  font-size: clamp(42px, 9vw, 72px);
+  letter-spacing: 12px;
+  color: #c5aa6a;
+  margin: 0;
+}
+.subtitle {
+  color: #a7aa98;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+main {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.intro {
+  text-align: center;
+  line-height: 1.7;
+  color: #c5c7b9;
+}
+.panel {
+  background: #19221c;
+  border: 1px solid #45513e;
+  padding: 28px;
+  margin-top: 28px;
+}
+.axis {
+  color: #c5aa6a;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+h2 { font-size: 25px; line-height: 1.35; }
+.context {
+  color: #aeb6a6;
+  line-height: 1.65;
+  font-size: 15px;
+}
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 25px;
+}
+.answers button, .main-button {
+  background: #253329;
+  color: #e8e5d8;
+  border: 1px solid #58664d;
+  padding: 15px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.answers button:hover, .answers button.selected {
+  background: #596344;
+  border-color: #c5aa6a;
+}
+.progress {
+  height: 5px;
+  background: #303b32;
+  margin-top: 25px;
+}
+#bar {
+  height: 5px;
+  background: #c5aa6a;
+  width: 0%;
+}
+.small {
+  color: #9da694;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.main-button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 25px;
+  background: #9b824c;
+  color: #101713;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.main-button:hover { background: #c5aa6a; }
+#results { display: none; }
+.result-axis { margin: 22px 0; }
+.result-axis strong { color: #c5aa6a; }
+canvas { margin-top: 20px; }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #778273;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CHRONOS</h1>
+  <div class="subtitle">HISTORICAL POSITIONS INDEX</div>
+</header>
+
+<main>
+<section id="start" class="intro">
+  <h2>History is more than chronology.</h2>
+  <p>
+    CHRONOS explores how you interpret historical events,
+    political institutions, social movements and the forces
+    that have shaped human societies.
+  </p>
+  <p>
+    This is an interpretive assessment, not a test of objective
+    historical correctness. Consider the historical context
+    before answering.
+  </p>
+  <button class="main-button" onclick="begin()">Begin assessment</button>
+</section>
+
+<section id="quiz" style="display:none">
+  <div class="progress"><div id="bar"></div></div>
+  <div class="small" id="counter"></div>
+  <div class="panel">
+    <div class="axis" id="axis"></div>
+    <h2 id="question"></h2>
+    <p class="context" id="context"></p>
+    <div class="answers" id="answers"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="panel">
+    <div class="axis">ASSESSMENT COMPLETE</div>
+    <h2>Your historical positions profile</h2>
+    <p class="context">
+      These results represent your responses to the sample
+      questions. They are interpretations, not definitive labels.
+    </p>
+    <canvas id="chart"></canvas>
+    <div id="breakdown"></div>
+    <button class="main-button" onclick="location.reload()">Retake assessment</button>
+  </div>
+</section>
+</main>
+
+<footer>CHRONOS · HISTORICAL POSITIONS INDEX</footer>
+
+<script>
+const questions = [
+{
+ axis:"Revolutions",
+ question:"How should historians evaluate revolutionary movements that dismantle an established political order but struggle to establish stable institutions afterwards?",
+ context:"The French Revolution transformed political institutions and ideas of citizenship, while also experiencing periods of instability and political violence. Its legacy is interpreted in very different ways.",
+},
+{
+ axis:"Imperialism",
+ question:"Can an empire's administrative or infrastructural achievements meaningfully alter the overall historical assessment of its imperial rule?",
+ context:"The Roman Empire developed extensive roads, cities and administrative structures across its territories. These developments existed alongside conquest, hierarchy and unequal political power.",
+},
+{
+ axis:"Colonialism",
+ question:"Should the long-term institutional consequences of colonial rule be considered separately from the intentions and justifications used by colonial powers?",
+ context:"Colonial administrations reshaped political boundaries, economic systems and institutions in many regions. Their consequences differed considerably between societies.",
+},
+{
+ axis:"Self-determination",
+ question:"When a population seeks independence, should the principle of self-determination generally take priority over the territorial integrity of an existing state?",
+ context:"The dissolution of empires and the process of decolonisation created difficult questions about borders, national identity and political sovereignty.",
+},
+{
+ axis:"Warfare",
+ question:"Should historians evaluate military resistance primarily through its political objectives, or should its methods carry equal weight?",
+ context:"Resistance movements have taken different forms throughout history. Their objectives, social support and methods have often been debated separately.",
+},
+{
+ axis:"Economic Systems",
+ question:"Can an economic system be considered successful if it increases overall production while leaving significant inequalities in political and economic power?",
+ context:"Industrialisation transformed production and living standards in many societies, but its benefits and costs were distributed unevenly.",
+},
+{
+ axis:"Religion and Society",
+ question:"Should religious institutions retain an independent role in public life when political institutions become increasingly secular?",
+ context:"The relationship between religious authority and political power has varied across history, from religious states to secular republics.",
+},
+{
+ axis:"Political Systems",
+ question:"Are decentralised political institutions generally more capable of representing local interests than highly centralised states?",
+ context:"Political authority has historically been organised through empires, republics, federations, monarchies and local councils. Each structure creates different opportunities and limitations.",
+},
+{
+ axis:"Resistance and Social Movements",
+ question:"Should historians treat grassroots movements as significant political actors even when they fail to achieve their original objectives?",
+ context:"Movements such as the Paris Commune influenced later political thought despite their short existence and eventual defeat.",
+}
+];
+
+const choices = [
+{label:"Strongly disagree",value:-2},
+{label:"Somewhat disagree",value:-1},
+{label:"Depends / neutral",value:0},
+{label:"Somewhat agree",value:1},
+{label:"Strongly agree",value:2}
+];
+
+let current = 0;
+let responses = [];
+
+function begin() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById("axis").textContent = q.axis;
+  document.getElementById("question").textContent = q.question;
+  document.getElementById("context").textContent = q.context;
+  document.getElementById("counter").textContent =
+    `QUESTION ${current+1} OF ${questions.length}`;
+  document.getElementById("bar").style.width =
+    `${current / questions.length * 100}%`;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  choices.forEach(choice => {
+    const button = document.createElement("button");
+    button.textContent = choice.label;
+    button.onclick = () => answer(choice.value);
+    area.appendChild(button);
+  });
+}
+
+function answer(value) {
+  responses[current] = value;
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("results").style.display = "block";
+
+  const labels = questions.map(q => q.axis);
+  const values = responses.map(v => v * 50 + 50);
+
+  new Chart(document.getElementById("chart"), {
+    type: "radar",
+    data: {
+      labels,
+      datasets: [{
+        label: "Your responses",
+        data: values,
+        backgroundColor: "rgba(197,170,106,0.2)",
+        borderColor: "#c5aa6a",
+        pointBackgroundColor: "#c5aa6a",
+        borderWidth: 2
+      }]
+    },
+    options: {
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { display: false },
+          grid: { color: "#45513e" },
+          angleLines: { color: "#45513e" },
+          pointLabels: { color: "#e8e5d8" }
+        }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  const breakdown = document.getElementById("breakdown");
+  questions.forEach((q,i) => {
+    const item = document.createElement("div");
+    item.className = "result-axis";
+    const direction = responses[i] > 0
+      ? "Agreement"
+      : responses[i] < 0
+      ? "Disagreement"
+      : "Neutral / context-dependent";
+    item.innerHTML = `<strong>${q.axis}</strong><br>${direction}`;
+    breakdown.appendChild(item);
+  });
+}
+</script>
+</body>
+</html>
