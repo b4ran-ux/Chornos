@@ -7,165 +7,51 @@
 <title>CHRONOS — Historical Assessment</title>
 <style>
 :root{--bg:#171715;--panel:#22221f;--panel2:#292923;--line:#49463b;--text:#e8e1cf;--muted:#aaa28f;--gold:#b89a5a;--red:#9d5148;--green:#78856a;--paper:#d9cfb8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
-button{font:inherit}
-.wrap{max-width:900px;margin:0 auto;padding:24px 18px 56px}
-header{border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}button{font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 56px}header{border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:24px}
 .kicker,.eyebrow,.meta,.smallcaps{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--gold)}
-.brand{font-size:clamp(34px,8vw,52px);letter-spacing:.12em;margin:8px 0 2px;font-weight:normal}
-.subtitle{color:var(--muted);font-size:14px;letter-spacing:.06em}
-.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.progress-shell{height:5px;background:#39382f;margin:18px 0 7px;border-radius:8px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
-.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif}
-.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0}
-.axis-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.axis-number{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.15em}
-h2{font-size:clamp(23px,5vw,32px);font-weight:normal;margin:7px 0 8px}
-.description{color:var(--muted);line-height:1.55;font-size:14px;max-width:650px}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.pill{font:10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted)}
-.case{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.statement{font-size:clamp(19px,4vw,25px);line-height:1.45;margin:0 0 24px}
-.question-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
-.info-btn{border:1px solid var(--line);background:transparent;color:var(--gold);width:32px;height:32px;border-radius:50%;cursor:pointer;font:bold 16px Arial,sans-serif}
-.info-panel{border:1px solid var(--line);background:#1d1d1a;padding:15px 17px;margin:0 0 22px;line-height:1.55;color:var(--muted);font-size:13px}
-.info-panel h3{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
-.info-panel ul{margin:7px 0 0;padding-left:19px}
-.info-panel li{margin:5px 0}
-.info-panel strong{color:var(--text);font-weight:normal}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:13px 5px;cursor:pointer;min-height:70px;transition:.15s}
-.choice span{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:5px}
-.choice:hover{border-color:var(--gold)}
-.choice.selected{border-color:var(--gold);background:#393426;box-shadow:inset 0 0 0 1px var(--gold)}
-.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
-button.action{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 16px;cursor:pointer}
-button.action.primary{background:var(--gold);border-color:var(--gold);color:#171715;font-weight:bold}
-button.action:hover:not(:disabled){filter:brightness(1.12)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.status{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:11px Arial,sans-serif;margin-top:15px}
-.status strong{color:var(--text);font-weight:normal}
-.hidden{display:none!important}
-.checkpoint{text-align:center}
-.checkpoint h2{margin-top:8px}
-.checkpoint p{color:var(--muted);line-height:1.6}
-.checkpoint .controls{justify-content:center}
-.axis-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:16px}
-.axis-item{border:1px solid var(--line);padding:12px;background:#20201d}
-.axis-item b{display:block;font-weight:normal;margin-bottom:5px}
-.axis-item small{font:11px Arial,sans-serif;color:var(--muted)}
-.result-axis{margin:22px 0}
-.result-label{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;margin-bottom:8px}
-.bar{height:9px;background:#454237;position:relative}
-.bar-fill{height:100%;background:var(--gold)}
-.bar-mid{position:absolute;left:50%;top:-4px;height:17px;width:1px;background:var(--paper);opacity:.7}
-.result-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:5px}
-.notice{border-left:2px solid var(--red);padding:10px 13px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}
-footer{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.08em;line-height:1.6}
-@media(max-width:520px){
-.wrap{padding:16px 12px 40px}
-.scale{gap:5px}
-.choice{font-size:12px;min-height:66px;padding:10px 2px}
-.choice span{font-size:9px}
-.panel{padding:17px 14px}
-}
+.brand{font-size:clamp(34px,8vw,52px);letter-spacing:.12em;margin:8px 0 2px;font-weight:normal}.subtitle{color:var(--muted);font-size:14px;letter-spacing:.06em}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.progress-shell{height:5px;background:#39382f;margin:18px 0 7px;border-radius:8px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif}.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0}
+.axis-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}.axis-number{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.15em}
+h2{font-size:clamp(23px,5vw,32px);font-weight:normal;margin:7px 0 8px}.description{color:var(--muted);line-height:1.55;font-size:14px;max-width:650px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{font:10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted)}
+.case{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}.statement{font-size:clamp(19px,4vw,25px);line-height:1.45;margin:0 0 24px}
+.question-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}.info-btn{border:1px solid var(--line);background:transparent;color:var(--gold);width:32px;height:32px;border-radius:50%;cursor:pointer;font: bold 16px Arial,sans-serif}
+.info-panel{border:1px solid var(--line);background:#1d1d1a;padding:15px 17px;margin:0 0 22px;line-height:1.55;color:var(--muted);font-size:13px}.info-panel h3{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}.info-panel ul{margin:7px 0 0;padding-left:19px}.info-panel li{margin:5px 0}.info-panel strong{color:var(--text);font-weight:normal}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:13px 5px;cursor:pointer;min-height:70px;transition:.15s}
+.choice span{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:5px}.choice:hover{border-color:var(--gold)}.choice.selected{border-color:var(--gold);background:#393426;box-shadow:inset 0 0 0 1px var(--gold)}
+.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}button.action{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 16px;cursor:pointer}
+button.action.primary{background:var(--gold);border-color:var(--gold);color:#171715;font-weight:bold}button.action:hover:not(:disabled){filter:brightness(1.12)}button:disabled{opacity:.35;cursor:not-allowed}
+.status{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:11px Arial,sans-serif;margin-top:15px}.status strong{color:var(--text);font-weight:normal}.hidden{display:none!important}
+.checkpoint{text-align:center}.checkpoint h2{margin-top:8px}.checkpoint p{color:var(--muted);line-height:1.6}.checkpoint .controls{justify-content:center}
+.axis-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:16px}.axis-item{border:1px solid var(--line);padding:12px;background:#20201d}.axis-item b{display:block;font-weight:normal;margin-bottom:5px}.axis-item small{font:11px Arial,sans-serif;color:var(--muted)}
+.result-axis{margin:22px 0}.result-label{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;margin-bottom:8px}.bar{height:9px;background:#454237;position:relative}.bar-fill{height:100%;background:var(--gold)}.bar-mid{position:absolute;left:50%;top:-4px;height:17px;width:1px;background:var(--paper);opacity:.7}.result-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:5px}
+.notice{border-left:2px solid var(--red);padding:10px 13px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.08em;line-height:1.6}
+@media(max-width:520px){.wrap{padding:16px 12px 40px}.scale{gap:5px}.choice{font-size:12px;min-height:66px;padding:10px 2px}.choice span{font-size:9px}.panel{padding:17px 14px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-<div class="topline">
-<div class="kicker">Historical assessment project</div>
-<div class="meta">Research prototype · Stage I</div>
-</div>
-<div class="brand">CHRONOS</div>
-<div class="subtitle">A structured exploration of historical knowledge and interpretation</div>
-</header>
-
+<body><div class="wrap">
+<header><div class="topline"><div class="kicker">Historical assessment project</div><div class="meta">Research prototype · Stage I</div></div><div class="brand">CHRONOS</div><div class="subtitle">A structured exploration of historical knowledge and interpretation</div></header>
 <div id="assessment">
-<div class="topline">
-<div class="eyebrow">Assessment progress</div>
-<div class="meta" id="overallCount">0 / 243 answered</div>
-</div>
-<div class="progress-shell"><div class="progress-fill" id="overallFill"></div></div>
-<div class="progress-caption">
-<span id="axesProgress">0 / 9 axes completed</span>
-<span id="currentProgress">Axis 1 of 9</span>
-</div>
-
-<section class="panel" id="questionPanel">
-<div class="axis-head">
-<div>
-<div class="axis-number" id="axisNumber">AXIS 01</div>
-<h2 id="axisTitle">Political organization</h2>
-<div class="description" id="axisDescription"></div>
-</div>
-<div class="pills">
-<span class="pill" id="axisAnswered">0 answered</span>
-<span class="pill" id="axisSkipped">0 skipped</span>
-<span class="pill">27 question pool</span>
-</div>
-</div>
-<div style="border-top:1px solid var(--line);margin:22px 0 20px"></div>
-<div class="case" id="caseLabel"></div>
-<div class="question-tools">
-<span class="eyebrow">Historical statement</span>
-<button class="info-btn" id="infoBtn" aria-label="Show historical context" aria-expanded="false">i</button>
-</div>
+<div class="topline"><div class="eyebrow">Assessment progress</div><div class="meta" id="overallCount">0 / 243 answered</div></div><div class="progress-shell"><div class="progress-fill" id="overallFill"></div></div>
+<div class="progress-caption"><span id="axesProgress">0 / 9 axes completed</span><span id="currentProgress">Axis 1 of 9</span></div>
+<section class="panel" id="questionPanel"><div class="axis-head"><div><div class="axis-number" id="axisNumber">AXIS 01</div><h2 id="axisTitle">Political organization</h2><div class="description" id="axisDescription"></div></div>
+<div class="pills"><span class="pill" id="axisAnswered">0 answered</span><span class="pill" id="axisSkipped">0 skipped</span><span class="pill">27 question pool</span></div></div>
+<div style="border-top:1px solid var(--line);margin:22px 0 20px"></div><div class="case" id="caseLabel"></div>
+<div class="question-tools"><span class="eyebrow">Historical statement</span><button class="info-btn" id="infoBtn" aria-label="Show historical context" aria-expanded="false">i</button></div>
 <div class="info-panel hidden" id="infoPanel" aria-live="polite"></div>
-<p class="statement" id="statement"></p>
-<div class="scale" id="scale"></div>
-<div class="controls">
-<button class="action" id="backBtn">← Previous</button>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="action" id="skipBtn">Skip question</button>
-<button class="action primary" id="nextBtn" disabled>Next question →</button>
+<p class="statement" id="statement"></p><div class="scale" id="scale"></div>
+<div class="controls"><button class="action" id="backBtn">← Previous</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="action" id="skipBtn">Skip question</button><button class="action primary" id="nextBtn" disabled>Next question →</button></div></div>
+<div class="status"><span>Question <strong id="questionNumber">1 / 27</strong></span><span>Minimum: <strong>9 answers</strong></span><span>Skip allowance: <strong id="skipAllowance">18 remaining</strong></span></div></section>
+<section class="panel checkpoint hidden" id="checkpointPanel"><div class="eyebrow">Axis checkpoint</div><h2 id="checkpointTitle"></h2><p id="checkpointText"></p><div class="controls"><button class="action" id="finishAxisBtn">Finish this axis</button><button class="action primary" id="continueBtn">Continue →</button></div></section></div>
+<section class="panel hidden" id="axisOverview"><div class="eyebrow">Axis overview</div><h2>Assessment complete</h2><p class="description">All nine axes have been completed. Results show the average of answered questions on each axis and the number of answers used.</p><div class="axis-list" id="overviewList"></div><div class="controls"><button class="action primary" id="showResultsBtn">View results →</button></div></section>
+<section class="panel hidden" id="resultsPanel"><div class="eyebrow">CHRONOS · Results dossier</div><h2>Your assessment profile</h2><p class="description">Each axis is calculated independently. The centre represents a neutral average; the ends represent the two stated orientations. Coverage indicates how many answers contributed to each score.</p><div id="results"></div><div class="notice">Axes 1 and 2 contain reviewed historical question banks. Axes 3–9 are still placeholders. This prototype is not a definitive measure of historical expertise or political identity.</div><div class="controls"><button class="action" id="restartBtn">Restart assessment</button></div></section>
+<footer>CHRONOS · HISTORICAL ARCHIVE / ANALYTICAL PROFILE<br>Axes 1–2 question banks populated · Historical entity comparisons are not yet populated.</footer>
 </div>
-</div>
-<div class="status">
-<span>Question <strong id="questionNumber">1 / 27</strong></span>
-<span>Minimum: <strong>9 answers</strong></span>
-<span>Skip allowance: <strong id="skipAllowance">18 remaining</strong></span>
-</div>
-</section>
-
-<section class="panel checkpoint hidden" id="checkpointPanel">
-<div class="eyebrow">Axis checkpoint</div>
-<h2 id="checkpointTitle"></h2>
-<p id="checkpointText"></p>
-<div class="controls">
-<button class="action" id="finishAxisBtn">Finish this axis</button>
-<button class="action primary" id="continueBtn">Continue →</button>
-</div>
-</section>
-</div>
-
-<section class="panel hidden" id="axisOverview">
-<div class="eyebrow">Axis overview</div>
-<h2>Assessment complete</h2>
-<p class="description">All nine axes have been completed. Results show the average of answered questions on each axis and the number of answers used.</p>
-<div class="axis-list" id="overviewList"></div>
-<div class="controls">
-<button class="action primary" id="showResultsBtn">View results →</button>
-</div>
-</section>
-
-<section class="panel hidden" id="resultsPanel">
-<div class="eyebrow">CHRONOS · Results dossier</div>
-<h2>Your assessment profile</h2>
-<p class="description">Each axis is calculated independently. The centre represents a neutral average; the ends represent the two stated orientations. Coverage indicates how many answers contributed to each score.</p>
-<div id="results"></div>
-<div class="notice">Axis 1 contains the first researched question bank. Axes 2–9 are still placeholders. This prototype is not a definitive measure of historical expertise or political identity.</div>
-<div class="controls">
-<button class="action" id="restartBtn">Restart assessment</button>
-</div>
-</section>
-<footer>CHRONOS · HISTORICAL ARCHIVE / ANALYTICAL PROFILE<br>Axis 1 question bank populated · Historical entity comparisons are not yet populated.</footer><script>
+<script>
 "use strict";
 const MIN_ANSWERS=9,MAX_SKIPS=18,CHECKPOINTS=[9,18,27];
-
 const AXES=[
 {title:"Political organization",left:"Decentralization",right:"Centralization",description:"How decision-making authority, administration and local autonomy are organized."},
 {title:"Military organization",left:"Decentralized forces",right:"Centralized forces",description:"How armed institutions are structured, governed and coordinated. This axis concerns historical organization, not tactics."},
@@ -177,7 +63,6 @@ const AXES=[
 {title:"Political transformation",left:"Preservation",right:"Revolution",description:"How a movement or administration approaches continuity, reform and fundamental political change."},
 {title:"International relations",left:"International cooperation",right:"Unilateralism",description:"How political actors approach diplomacy, alliances, shared institutions and independent action."}
 ];
-
 const AXIS1=[
 ["Roman Republic","The political authority in the Roman Republic was distributed among magistrates, the Senate and popular assemblies, although these institutions did not possess equal political influence.","Magistrates: elected officials who held executive and judicial responsibilities. Senate: an influential council of senior citizens, especially former magistrates. Popular assemblies: citizen gatherings that voted on laws and elected officials.","The Republic developed over centuries. Political participation was restricted by status, citizenship and gender, and elite influence remained substantial."],
 ["Achaemenid Persian Empire","The Achaemenid Empire combined royal authority with regional administration through satrapies, allowing local governors to exercise substantial responsibilities.","Satrapy: an administrative province. Satrap: an imperial governor appointed to administer a province.","Satraps were imperial officials, not independent rulers. The extent of local autonomy and oversight varied across regions and reigns."],
@@ -206,292 +91,58 @@ const AXIS1=[
 ["Kievan Rus' (10th–11th centuries)","Kievan Rus' consisted of several princely centers connected through dynastic relationships, with regional princes exercising considerable authority over their territories.","Rurikid dynasty: the ruling dynasty whose members governed different Rus' principalities. Grand Prince of Kyiv: the senior ruler associated with the political center of Kyiv. Dynastic succession: the transfer of political authority within a ruling family.","Kievan Rus' was a network of related principalities rather than a uniformly administered territorial state. The balance among princes shifted over time."],
 ["Visigothic Kingdom of Toledo (507–711)","The Visigothic monarchy exercised central authority through royal institutions while depending on cooperation with powerful aristocratic families and bishops, who influenced royal succession and political decisions.","Visigothic monarchy: the kingship governing much of the Iberian Peninsula after the fall of the Western Roman Empire. Aristocracy: powerful noble families. Bishops: senior Christian clergy with religious and political influence.","Kings worked with aristocratic and ecclesiastical elites. Royal succession was formally elective in principle, though powerful families strongly influenced outcomes."],
 ["Icelandic Commonwealth (930–1262)","The Icelandic Commonwealth organized common legal and political affairs through the Alþingi, where chieftains gathered to establish laws and address disputes, while political authority remained distributed among local chieftaincies.","Goðar: chieftains who held political authority through their chieftaincies. Alþingi: the national assembly established in 930. Goðorð: a chieftaincy, the political institution through which a goði exercised authority.","The Commonwealth lacked a centralized executive government. Iceland accepted Norwegian royal authority in 1262–1264."]
-].map(([caseName,statement,terms,context])=>({
-caseName,
-statement,
-info:`<h3>Terminology</h3><p>${terms.replaceAll(". ",".</p><p>")}</p><h3>Historical context</h3><p>${context}</p>`
-}));
+].map(([caseName,statement,terms,context])=>({caseName,statement,info:`<h3>Terminology</h3><p>${terms.replaceAll(". ",".</p><p>")}</p><h3>Historical context</h3><p>${context}</p>`}));
+const AXIS2=[
+["Roman Empire under the Tetrarchy (293–313 CE)","Under the Tetrarchy, the Roman Empire distributed military and administrative responsibilities among four emperors, while maintaining a hierarchical imperial command structure.","Tetrarchy: a system of rule by four emperors. Augustus: the senior emperor in the system. Caesar: a junior emperor designated as successor.","The arrangement divided responsibilities among two Augusti and two Caesars, but it did not abolish the empire's hierarchical command structure."],
+["Macedonian Empire under Alexander the Great (336–323 BCE)","Under Alexander the Great, the Macedonian army operated through a hierarchical command structure in which the king exercised supreme military authority over organized infantry, cavalry and subordinate commanders.","Hierarchical command: an arrangement in which authority passes through defined levels. Hypaspists: elite infantry serving alongside the Macedonian phalanx. Companion cavalry: the elite cavalry associated with the king.","Alexander commanded a professionalized army inherited and developed from the reforms of Philip II, with distinct infantry and cavalry formations."],
+["Makhnovshchina (1918–1921)","The Makhnovshchina organized much of its military activity through elected commanders, general assemblies and regional coordination, while maintaining a Revolutionary Insurgent Army capable of conducting large-scale military operations.","Revolutionary Insurgent Army: the armed force associated with the Makhnovist movement. Elected commanders: officers selected through internal procedures. General assemblies: gatherings used for collective discussion and decisions.","The movement operated during the Russian Civil War, when changing fronts and military conditions affected its institutions and practices."],
+["Ottoman Empire under Suleiman I (1520–1566)","Under Suleiman I, the Ottoman Empire maintained a centrally organized military system in which the Janissary corps and provincial forces operated within an imperial hierarchy overseen by the sultan and his appointed commanders.","Janissaries: elite infantry units serving the Ottoman sultan. Provincial forces: troops raised or maintained in the empire's provinces. Imperial hierarchy: the chain of authority under the sultan.","The Ottoman military combined centrally maintained forces with regional military resources and varied forms of provincial service."],
+["Germanic tribal armies (1st–5th centuries CE)","Many Germanic groups organized their military forces through tribal communities and personal warrior followings, with military leadership distributed among chieftains and war leaders rather than controlled by a single permanent central military authority.","Chieftain: a local or tribal leader. Warrior following: a group of armed supporters attached to a leader. Tribal confederation: an alliance of multiple groups.","Germanic societies differed considerably, and some developed more centralized kingships and larger political-military structures over time."],
+["Roman Empire under Augustus (27 BCE–14 CE)","Under Augustus, the Roman military was reorganized into a professional standing army under imperial authority, with legions stationed in strategically important provinces and commanded through an established hierarchy of officers.","Standing army: a permanent military force maintained in peacetime and wartime. Legion: a major Roman military formation. Legate: a senior officer who could command a legion.","The Augustan settlement followed the civil wars and established a more regular imperial military system."],
+["Confederation of the Rhine (1806–1813)","The Confederation of the Rhine maintained separate military forces supplied by its member states, which retained their own military establishments while contributing contingents to Napoleon's campaigns under French imperial leadership.","Confederation of the Rhine: an association of German states allied with Napoleon. Military contingent: a force supplied by a member state. Member state: a constituent state retaining its own institutions.","Member states retained their own administrations, but their troops could be committed to campaigns directed by Napoleon."],
+["Continental Army during the American Revolutionary War (1775–1783)","During the American Revolutionary War, the Continental Army operated under the authority of the Continental Congress and its appointed commander-in-chief, while state governments retained responsibility for raising troops and maintaining their own militia forces, creating overlapping military responsibilities.","Continental Army: the army established by the Continental Congress. Militia: locally organized citizen forces. Civilian control: authority exercised by political institutions over the armed forces.","Congress faced recurring challenges in coordinating recruitment, supplies and military administration across the states."],
+["Confederate States of America (1861–1865)","During the American Civil War, the Confederate States maintained a central military government while relying heavily on state-raised troops and militia organizations, creating tensions between Confederate military authority and individual states' claims to military autonomy.","Confederate States Army: the principal army of the Confederacy. State militia: forces organized under individual state authority. Conscription: compulsory military service.","The Confederate government sought greater central control during the war, while state authorities continued to assert their own powers."],
+["Soviet Red Army under Stalin (1928–1953)","Under Stalin, the Soviet Red Army operated within a highly centralized military hierarchy, with senior command structures subordinate to the central state leadership and political oversight exercised through Communist Party institutions.","Red Army: the armed forces of the Soviet state before the 1946 renaming. Stavka: the supreme high command during wartime. Political commissars: officials responsible for political oversight in the armed forces.","The relationship between military commanders and political commissars changed over time, including significant wartime reforms."],
+["Ancient Greek city-states during the Peloponnesian War (431–404 BCE)","During the Peloponnesian War, the Greek city-states maintained separate military institutions, but their degree of military autonomy varied considerably: Sparta commanded allied land forces through its alliance system, while Athens exercised substantial control over the military contributions of its subject allies.","Peloponnesian League: the alliance led by Sparta. Delian League: the alliance led by Athens, which developed into an Athenian empire. Military autonomy: the ability to make independent military decisions.","Allied contributions and command arrangements differed between the two systems; neither alliance was simply a uniform federation of equal members."],
+["Cossack Hetmanate (1648–1764)","The Cossack Hetmanate organized its military and territorial administration through regiments and companies, with local officers exercising authority within their districts while the hetman served as commander-in-chief and head of the central military administration.","Hetman: the senior Cossack leader. Regimental system: territorial and military organization into regiments and companies. General Military Council: an assembly involved in major political and military decisions.","Local officers were often elected in earlier periods, while appointments by hetmans and external authorities became increasingly common over time."],
+["Old Swiss Confederacy (14th–16th centuries)","The Old Swiss Confederacy relied on military forces organized by its individual cantons, which maintained their own military institutions and negotiated common defence arrangements, while lacking a permanent central military command or standing federal army.","Cantonal forces: troops organized by individual cantons. Tagsatzung: the assembly of representatives of the confederated cantons. Defensionale: agreements for common defence.","Later agreements, including those of 1646 and 1668, attempted to coordinate collective defence, but the Confederacy did not develop a permanent unified military structure."],
+["Polish–Lithuanian Commonwealth (1569–1795)","The Polish–Lithuanian Commonwealth maintained separate Crown and Lithuanian armies, each with its own military command structure and hetmans, while the monarch and Sejm exercised authority over broader military policy and financing.","Crown Army: the military forces of the Crown of the Kingdom of Poland. Lithuanian Army: the forces of the Grand Duchy of Lithuania. Hetman: a senior military commander. Sejm: the Commonwealth's parliament.","The two armies remained institutionally distinct within the Commonwealth's shared political framework."],
+["Kingdom of Macedon under Philip II (359–336 BCE)","Under Philip II, the Kingdom of Macedon developed a professionalized and increasingly centralized military system, in which the king exercised supreme command over an expanded army composed of organized infantry, cavalry and supporting forces.","Phalanx: a dense infantry formation. Hetairoi: the king's elite Companion cavalry. Professionalization: the development of a more regularly trained and maintained force.","Philip expanded and reorganized the army, strengthening royal military authority and the kingdom's capacity for sustained campaigns."],
+["Rojava / Autonomous Administration of North and East Syria (2012–present)","The military organization of the Autonomous Administration combined a unified command structure under the Syrian Democratic Forces (SDF) with regional military councils and locally organized community defence forces, creating multiple levels of military responsibility.","SDF: the Syrian Democratic Forces, a coalition of armed groups. YPG/YPJ: major Kurdish-led formations. Regional military councils: bodies coordinating forces in particular areas. HPC: local community defence structures.","The relationship between centralized coordination and local structures varied across institutions and periods."],
+["French First Republic (1792–1804)","During the French First Republic, military organization became increasingly centralized as the revolutionary government expanded national conscription, coordinated military administration through central institutions, and placed the armies under stronger government oversight.","Levée en masse: the 1793 decree mobilizing the population and national resources for the war effort. Committee of Public Safety: the body that directed the revolutionary government's war effort. National Convention: the Republic's legislative assembly.","Centralization changed across the Republic's successive political periods and reflected the pressures of revolutionary and external wars."],
+["Mongol Empire (1206–1368)","The Mongol Empire maintained a highly organized military hierarchy under the Great Khan, using a decimal organizational system that integrated different tribal groups into a unified imperial military structure, while allowing regional commanders responsibility over forces in their territories.","Great Khan: the supreme ruler of the Mongol Empire. Decimal organization: military units arranged in groups based on multiples of ten. Regional commanders: leaders responsible for organizing forces in assigned territories.","The system helped reduce older tribal divisions within the army, although its operation varied across the empire's regions and periods."],
+["Kingdom of Prussia under Frederick the Great (1740–1786)","Under Frederick the Great, Prussia maintained a highly centralized military system in which the king exercised supreme command over a professional standing army, supported by a bureaucratic administration and a hierarchical officer corps.","Standing army: a permanent force maintained in peacetime and wartime. Officer corps: the body of commissioned military officers. Military bureaucracy: institutions responsible for organizing, financing and supplying the army.","Frederick inherited the developed army created under his father, Frederick William I, and continued to use it as a central instrument of Prussian state power."],
+["Nazi Germany (1933–1945)","Under Nazi Germany, military command became highly concentrated under Adolf Hitler, who assumed direct supreme command of the armed forces and increasingly intervened in strategic and operational decisions, while the individual branches of the Wehrmacht retained separate command structures.","Wehrmacht: the unified armed forces of Nazi Germany. OKW: the Armed Forces High Command. OKH: the Army High Command.","Competition between military institutions and overlapping command responsibilities persisted despite Hitler's growing personal control."],
+["Parthian Empire (247 BCE–224 CE)","The Parthian Empire relied on a composite military system in which the Arsacid king maintained a limited force under direct royal authority, while powerful aristocratic families and subordinate rulers supplied much of the military strength through forces raised from their own territories.","Arsacid king: the ruler from the Arsacid dynasty. Aristocratic families: powerful noble houses with land and regional influence. Subordinate rulers: local kings or authorities owing allegiance to the Arsacid monarch.","The balance between royal authority and aristocratic military power shifted over time and varied among regions."],
+["Yugoslav Partisans (1941–1945)","The Yugoslav Partisan movement developed a military structure that combined regional autonomy with centralized coordination: local and regional units retained considerable operational flexibility, while the Supreme Headquarters under Josip Broz Tito directed the overall military strategy and increasingly integrated the forces into a unified army.","Supreme Headquarters: the Partisan movement's central military command. Regional headquarters: commands coordinating forces in particular areas. Operational autonomy: discretion over local military activity within broader strategic direction.","The movement evolved from dispersed resistance units into the National Liberation Army, with increasingly integrated command structures."],
+["People's Republic of China under Mao Zedong (1949–1976)","Under Mao Zedong, the People's Liberation Army operated within a centralized military hierarchy under the authority of the Chinese Communist Party's Central Military Commission, while political commissars and Party organizations maintained political oversight throughout the armed forces.","PLA: People's Liberation Army. Central Military Commission: the Party body exercising top-level military leadership. Political commissars: officials responsible for political work and oversight within military units.","The Cultural Revolution disrupted military and civilian institutions and expanded the PLA's administrative role in some areas."],
+["United Kingdom during World War II (1939–1945)","During the Second World War, the United Kingdom maintained a centralized national military command under the authority of the government and Chiefs of Staff, while the Army, Royal Navy and Royal Air Force retained separate service command structures and specialized responsibilities.","Chiefs of Staff: senior professional military advisers coordinating the services. War Cabinet: the small wartime government committee directing policy. Service branches: the Army, Navy and Air Force.","Joint planning expanded during the war, while each service continued to maintain its own command structures and areas of responsibility."],
+["Byzantine Empire under Basil II (976–1025)","Under Basil II, the Byzantine military relied on a combination of provincial forces maintained through the thematic system and centrally controlled imperial units, while the emperor and senior military commanders exercised authority over the empire's overall military organization.","Thematic system: provincial military-administrative districts. Tagmata: centrally organized imperial military units. Strategos: a senior provincial military governor or commander.","Basil increasingly relied on professional imperial forces while provincial military structures remained important."],
+["Zapatista Army of National Liberation (EZLN, 1994–present)","The Zapatista military organization combined a hierarchical command structure under the Clandestine Revolutionary Indigenous Committee–General Command (CCRI-CG) with community-based political oversight, in which Indigenous community representatives and assemblies exercised influence over major strategic decisions.","EZLN: Zapatista Army of National Liberation. CCRI-CG: the Clandestine Revolutionary Indigenous Committee–General Command. Community assemblies: local gatherings involved in collective political decisions.","The movement's military hierarchy operated alongside civilian and community institutions; the relationship between them is an important feature of its organization."],
+["Russian Imperial Army under Nicholas II (1894–1917)","Under Nicholas II, the Russian Imperial Army operated through a centralized hierarchy headed by the emperor, with the War Ministry, General Staff and senior commanders responsible for military administration, strategic planning and the command of regional military formations.","War Ministry: the institution responsible for military administration. General Staff: the body responsible for military planning and coordination. Imperial command: authority exercised in the name of the emperor.","The Russo-Japanese War and First World War exposed significant coordination and administrative challenges. Nicholas II assumed direct supreme command in 1915."]
+].map(([caseName,statement,terms,context])=>({caseName,statement,info:`<h3>Terminology</h3><p>${terms.replaceAll(". ",".</p><p>")}</p><h3>Historical context</h3><p>${context}</p>`}));
 
-const QUESTION_BANK=AXES.map((axis,i)=>i===0?AXIS1:Array.from({length:27},(_,j)=>({
-caseName:`Research case ${i+1}.${j+1}`,
-statement:`[Question placeholder ${j+1} of 27] A researched historical statement about ${axis.title.toLowerCase()} will appear here.`,
-info:"<h3>Historical information</h3><p>This question has not yet been researched and populated.</p>"
-})));let currentAxis=0,currentQuestion=0;
-let answers=AXES.map(()=>Array(27).fill(null));
-let skipped=AXES.map(()=>Array(27).fill(false));
-let finished=AXES.map(()=>false);
-
+const QUESTION_BANK=AXES.map((axis,i)=>i===0?AXIS1:i===1?AXIS2:Array.from({length:27},(_,j)=>({caseName:`Research case ${i+1}.${j+1}`,statement:`[Question placeholder ${j+1} of 27] A researched historical statement about ${axis.title.toLowerCase()} will appear here.`,info:"<h3>Historical information</h3><p>This question has not yet been researched and populated.</p>"})));
+let currentAxis=0,currentQuestion=0,answers=AXES.map(()=>Array(27).fill(null)),skipped=AXES.map(()=>Array(27).fill(false)),finished=AXES.map(()=>false);
 const $=id=>document.getElementById(id);
-
-const scaleOptions=[
-{label:"Strongly disagree",value:-1,short:"−1"},
-{label:"Disagree",value:-.5,short:"−0.5"},
-{label:"Neutral",value:0,short:"0"},
-{label:"Agree",value:.5,short:"+0.5"},
-{label:"Strongly agree",value:1,short:"+1"}
-];
-
-function countAnswered(a){return answers[a].filter(v=>v!==null).length}
-function countSkipped(a){return skipped[a].filter(Boolean).length}
-function totalAnswered(){return answers.reduce((s,a)=>s+a.filter(v=>v!==null).length,0)}
-function totalFinished(){return finished.filter(Boolean).length}
-
-function nextUnseenQuestion(a,start=0){
-for(let i=Math.max(0,start);i<27;i++)
-if(answers[a][i]===null&&!skipped[a][i])return i;
-for(let i=0;i<Math.max(0,start);i++)
-if(answers[a][i]===null&&!skipped[a][i])return i;
-return -1;
-}
-
-function updateProgress(){
-let n=totalAnswered();
-$("overallCount").textContent=`${n} / 243 answered`;
-$("overallFill").style.width=`${n/243*100}%`;
-$("axesProgress").textContent=`${totalFinished()} / 9 axes completed`;
-$("currentProgress").textContent=`Axis ${Math.min(currentAxis+1,9)} of 9`;
-}
-
-function renderQuestion(){
-$("questionPanel").classList.remove("hidden");
-$("checkpointPanel").classList.add("hidden");
-
-let axis=AXES[currentAxis],q=QUESTION_BANK[currentAxis][currentQuestion];
-
-$("axisNumber").textContent=`AXIS ${String(currentAxis+1).padStart(2,"0")}`;
-$("axisTitle").textContent=axis.title;
-$("axisDescription").textContent=axis.description;
-$("axisAnswered").textContent=`${countAnswered(currentAxis)} answered`;
-$("axisSkipped").textContent=`${countSkipped(currentAxis)} skipped`;
-$("caseLabel").textContent=`Historical case · ${q.caseName}`;
-$("statement").textContent=q.statement;
-$("questionNumber").textContent=`${currentQuestion+1} / 27`;
-$("skipAllowance").textContent=`${MAX_SKIPS-countSkipped(currentAxis)} remaining`;
-
-$("backBtn").disabled=currentQuestion===0;
-$("skipBtn").disabled=answers[currentAxis][currentQuestion]!==null||skipped[currentAxis][currentQuestion]||countSkipped(currentAxis)>=MAX_SKIPS;
-$("nextBtn").disabled=answers[currentAxis][currentQuestion]===null;
-
-$("infoPanel").innerHTML=q.info;
-$("infoPanel").classList.add("hidden");
-$("infoBtn").setAttribute("aria-expanded","false");
-
-let scale=$("scale");
-scale.innerHTML="";
-
-scaleOptions.forEach(o=>{
-let b=document.createElement("button");
-b.className="choice"+(answers[currentAxis][currentQuestion]===o.value?" selected":"");
-b.innerHTML=`${o.short}<span>${o.label}</span>`;
-b.setAttribute("aria-label",o.label);
-
-b.addEventListener("click",()=>{
-answers[currentAxis][currentQuestion]=o.value;
-renderQuestion();
-if(CHECKPOINTS.includes(countAnswered(currentAxis)))showCheckpoint();
-});
-
-scale.appendChild(b);
-});
-
-updateProgress();
-}
-
-function showCheckpoint(){
-$("questionPanel").classList.add("hidden");
-$("checkpointPanel").classList.remove("hidden");
-
-let n=countAnswered(currentAxis);
-
-$("checkpointTitle").textContent=
-n===27?"All 27 questions answered":`${n} answers completed`;
-
-$("checkpointText").textContent=
-n===9
-?"You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers."
-:n===18
-?"You can finish this axis with 18 answers or continue to the full 27-question depth."
-:"You have completed all 27 questions for this axis. Finish this axis to continue.";
-
-$("finishAxisBtn").disabled=n<MIN_ANSWERS;
-$("continueBtn").disabled=n>=27;
-$("continueBtn").textContent=n>=27?"Maximum reached":"Continue to next checkpoint →";
-}
-
-function finishCurrentAxis(){
-if(countAnswered(currentAxis)<MIN_ANSWERS){
-alert("Please answer at least 9 questions in this axis before finishing.");
-return;
-}
-
-finished[currentAxis]=true;
-
-if(currentAxis<8){
-currentAxis++;
-currentQuestion=nextUnseenQuestion(currentAxis,0);
-renderQuestion();
-}else{
-$("assessment").classList.add("hidden");
-$("axisOverview").classList.remove("hidden");
-renderOverview();
-}
-}
-
-$("infoBtn").addEventListener("click",()=>{
-let p=$("infoPanel");
-let open=p.classList.contains("hidden");
-p.classList.toggle("hidden");
-$("infoBtn").setAttribute("aria-expanded",String(open));
-});
-
-$("nextBtn").addEventListener("click",()=>{
-if(answers[currentAxis][currentQuestion]===null)return;
-
-let n=countAnswered(currentAxis);
-
-if(CHECKPOINTS.includes(n)){
-showCheckpoint();
-return;
-}
-
-let next=nextUnseenQuestion(currentAxis,currentQuestion+1);
-
-if(next===-1){
-if(n>=MIN_ANSWERS)showCheckpoint();
-else alert("Please answer at least 9 questions in this axis before finishing.");
-}else{
-currentQuestion=next;
-renderQuestion();
-}
-});
-
-$("skipBtn").addEventListener("click",()=>{
-if(countSkipped(currentAxis)>=MAX_SKIPS){
-alert("You have reached the maximum of 18 skipped questions in this axis.");
-return;
-}
-
-if(answers[currentAxis][currentQuestion]!==null)return;
-
-skipped[currentAxis][currentQuestion]=true;
-
-let next=nextUnseenQuestion(currentAxis,currentQuestion+1);
-
-if(next===-1){
-if(countAnswered(currentAxis)>=MIN_ANSWERS)showCheckpoint();
-else alert("You have skipped 18 questions. Answer at least 9 of the remaining questions to finish this axis.");
-}else{
-currentQuestion=next;
-renderQuestion();
-}
-});
-
-$("backBtn").addEventListener("click",()=>{
-for(let i=currentQuestion-1;i>=0;i--){
-if(!skipped[currentAxis][i]){
-currentQuestion=i;
-renderQuestion();
-return;
-}
-}
-});
-
+const scaleOptions=[{label:"Strongly disagree",value:-1,short:"−1"},{label:"Disagree",value:-.5,short:"−0.5"},{label:"Neutral",value:0,short:"0"},{label:"Agree",value:.5,short:"+0.5"},{label:"Strongly agree",value:1,short:"+1"}];
+function countAnswered(a){return answers[a].filter(v=>v!==null).length}function countSkipped(a){return skipped[a].filter(Boolean).length}function totalAnswered(){return answers.reduce((s,a)=>s+a.filter(v=>v!==null).length,0)}function totalFinished(){return finished.filter(Boolean).length}
+function nextUnseenQuestion(a,start=0){for(let i=Math.max(0,start);i<27;i++)if(answers[a][i]===null&&!skipped[a][i])return i;for(let i=0;i<Math.max(0,start);i++)if(answers[a][i]===null&&!skipped[a][i])return i;return -1}
+function updateProgress(){let n=totalAnswered();$("overallCount").textContent=`${n} / 243 answered`;$("overallFill").style.width=`${n/243*100}%`;$("axesProgress").textContent=`${totalFinished()} / 9 axes completed`;$("currentProgress").textContent=`Axis ${Math.min(currentAxis+1,9)} of 9`}
+function renderQuestion(){ $("questionPanel").classList.remove("hidden");$("checkpointPanel").classList.add("hidden");let axis=AXES[currentAxis],q=QUESTION_BANK[currentAxis][currentQuestion];$("axisNumber").textContent=`AXIS ${String(currentAxis+1).padStart(2,"0")}`;$("axisTitle").textContent=axis.title;$("axisDescription").textContent=axis.description;$("axisAnswered").textContent=`${countAnswered(currentAxis)} answered`;$("axisSkipped").textContent=`${countSkipped(currentAxis)} skipped`;$("caseLabel").textContent=`Historical case · ${q.caseName}`;$("statement").textContent=q.statement;$("questionNumber").textContent=`${currentQuestion+1} / 27`;$("skipAllowance").textContent=`${MAX_SKIPS-countSkipped(currentAxis)} remaining`;$("backBtn").disabled=currentQuestion===0;$("skipBtn").disabled=answers[currentAxis][currentQuestion]!==null||skipped[currentAxis][currentQuestion]||countSkipped(currentAxis)>=MAX_SKIPS;$("nextBtn").disabled=answers[currentAxis][currentQuestion]===null;
+$("infoPanel").innerHTML=q.info;$("infoPanel").classList.add("hidden");$("infoBtn").setAttribute("aria-expanded","false");
+let scale=$("scale");scale.innerHTML="";scaleOptions.forEach(o=>{let b=document.createElement("button");b.className="choice"+(answers[currentAxis][currentQuestion]===o.value?" selected":"");b.innerHTML=`${o.short}<span>${o.label}</span>`;b.setAttribute("aria-label",o.label);b.addEventListener("click",()=>{answers[currentAxis][currentQuestion]=o.value;renderQuestion();if(CHECKPOINTS.includes(countAnswered(currentAxis)))showCheckpoint()});scale.appendChild(b)});updateProgress()}
+function showCheckpoint(){$("questionPanel").classList.add("hidden");$("checkpointPanel").classList.remove("hidden");let n=countAnswered(currentAxis);$("checkpointTitle").textContent=n===27?"All 27 questions answered":`${n} answers completed`;$("checkpointText").textContent=n===9?"You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers.":n===18?"You can finish this axis with 18 answers or continue to the full 27-question depth.":"You have completed all 27 questions for this axis. Finish this axis to continue.";$("finishAxisBtn").disabled=n<MIN_ANSWERS;$("continueBtn").disabled=n>=27;$("continueBtn").textContent=n>=27?"Maximum reached":"Continue to next checkpoint →"}
+function finishCurrentAxis(){if(countAnswered(currentAxis)<MIN_ANSWERS){alert("Please answer at least 9 questions in this axis before finishing.");return}finished[currentAxis]=true;if(currentAxis<8){currentAxis++;currentQuestion=nextUnseenQuestion(currentAxis,0);renderQuestion()}else{$("assessment").classList.add("hidden");$("axisOverview").classList.remove("hidden");renderOverview()}}
+$("infoBtn").addEventListener("click",()=>{let p=$("infoPanel"),open=p.classList.contains("hidden");p.classList.toggle("hidden");$("infoBtn").setAttribute("aria-expanded",String(open))});
+$("nextBtn").addEventListener("click",()=>{if(answers[currentAxis][currentQuestion]===null)return;let n=countAnswered(currentAxis);if(CHECKPOINTS.includes(n)){showCheckpoint();return}let next=nextUnseenQuestion(currentAxis,currentQuestion+1);if(next===-1){if(n>=MIN_ANSWERS)showCheckpoint();else alert("Please answer at least 9 questions in this axis before finishing.");}else{currentQuestion=next;renderQuestion()}});
+$("skipBtn").addEventListener("click",()=>{if(countSkipped(currentAxis)>=MAX_SKIPS){alert("You have reached the maximum of 18 skipped questions in this axis.");return}if(answers[currentAxis][currentQuestion]!==null)return;skipped[currentAxis][currentQuestion]=true;let next=nextUnseenQuestion(currentAxis,currentQuestion+1);if(next===-1){if(countAnswered(currentAxis)>=MIN_ANSWERS)showCheckpoint();else alert("You have skipped 18 questions. Answer at least 9 of the remaining questions to finish this axis.");}else{currentQuestion=next;renderQuestion()}});
+$("backBtn").addEventListener("click",()=>{for(let i=currentQuestion-1;i>=0;i--)if(!skipped[currentAxis][i]){currentQuestion=i;renderQuestion();return}});
 $("finishAxisBtn").addEventListener("click",finishCurrentAxis);
-
-$("continueBtn").addEventListener("click",()=>{
-if(countAnswered(currentAxis)>=27)return;
-
-let n=nextUnseenQuestion(currentAxis,currentQuestion+1);
-
-if(n===-1){
-showCheckpoint();
-return;
-}
-
-currentQuestion=n;
+$("continueBtn").addEventListener("click",()=>{if(countAnswered(currentAxis)>=27)return;let n=nextUnseenQuestion(currentAxis,currentQuestion+1);if(n===-1){showCheckpoint();return}currentQuestion=n;renderQuestion()});
+function renderOverview(){let list=$("overviewList");list.innerHTML="";AXES.forEach((a,i)=>{let item=document.createElement("div");item.className="axis-item";item.innerHTML=`<b>${String(i+1).padStart(2,"0")} · ${a.title}</b><small>${countAnswered(i)} / 27 answers · ${countSkipped(i)} skipped</small>`;list.appendChild(item)});updateProgress()}
+$("showResultsBtn").addEventListener("click",()=>{$("axisOverview").classList.add("hidden");$("resultsPanel").classList.remove("hidden");renderResults()});
+function renderResults(){let c=$("results");c.innerHTML="";AXES.forEach((a,i)=>{let vals=answers[i].filter(v=>v!==null);if(!vals.length)return;let mean=vals.reduce((x,y)=>x+y,0)/vals.length,score=(mean+1)*4.5,row=document.createElement("div");row.className="result-axis";let label=document.createElement("div");label.className="result-label";label.innerHTML=`<span>${String(i+1).padStart(2,"0")} · ${a.title}</span><strong>${score.toFixed(1)} / 9</strong>`;let ends=document.createElement("div");ends.className="result-label";ends.innerHTML=`<span>${a.left}</span><span>${a.right}</span>`;let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("div");fill.className="bar-fill";fill.style.width=`${score/9*100}%`;let mid=document.createElement("div");mid.className="bar-mid";bar.append(fill,mid);let note=document.createElement("div");note.className="result-note";note.textContent=`Coverage: ${vals.length} / 27 answers`;row.append(label,ends,bar,note);c.appendChild(row)})}
+$("restartBtn").addEventListener("click",()=>{if(!confirm("Restart the assessment? All current answers will be cleared."))return;currentAxis=0;currentQuestion=0;answers=AXES.map(()=>Array(27).fill(null));skipped=AXES.map(()=>Array(27).fill(false));finished=AXES.map(()=>false);$("resultsPanel").classList.add("hidden");$("axisOverview").classList.add("hidden");$("assessment").classList.remove("hidden");renderQuestion()});
 renderQuestion();
-});
-
-function renderOverview(){
-let list=$("overviewList");
-list.innerHTML="";
-
-AXES.forEach((a,i)=>{
-let item=document.createElement("div");
-item.className="axis-item";
-item.innerHTML=`<b>${String(i+1).padStart(2,"0")} · ${a.title}</b><small>${countAnswered(i)} / 27 answers · ${countSkipped(i)} skipped</small>`;
-list.appendChild(item);
-});
-
-updateProgress();
-}
-
-$("showResultsBtn").addEventListener("click",()=>{
-$("axisOverview").classList.add("hidden");
-$("resultsPanel").classList.remove("hidden");
-renderResults();
-});
-
-function renderResults(){
-let c=$("results");
-c.innerHTML="";
-
-AXES.forEach((a,i)=>{
-let vals=answers[i].filter(v=>v!==null);
-if(!vals.length)return;
-
-let mean=vals.reduce((x,y)=>x+y,0)/vals.length;
-let score=(mean+1)*4.5;
-
-let row=document.createElement("div");
-row.className="result-axis";
-
-let label=document.createElement("div");
-label.className="result-label";
-label.innerHTML=`<span>${String(i+1).padStart(2,"0")} · ${a.title}</span><strong>${score.toFixed(1)} / 9</strong>`;
-
-let ends=document.createElement("div");
-ends.className="result-label";
-ends.innerHTML=`<span>${a.left}</span><span>${a.right}</span>`;
-
-let bar=document.createElement("div");
-bar.className="bar";
-
-let fill=document.createElement("div");
-fill.className="bar-fill";
-fill.style.width=`${score/9*100}%`;
-
-let mid=document.createElement("div");
-mid.className="bar-mid";
-
-bar.append(fill,mid);
-
-let note=document.createElement("div");
-note.className="result-note";
-note.textContent=`Coverage: ${vals.length} / 27 answers`;
-
-row.append(label,ends,bar,note);
-c.appendChild(row);
-});
-}
-
-$("restartBtn").addEventListener("click",()=>{
-if(!confirm("Restart the assessment? All current answers will be cleared."))return;
-
-currentAxis=0;
-currentQuestion=0;
-answers=AXES.map(()=>Array(27).fill(null));
-skipped=AXES.map(()=>Array(27).fill(false));
-finished=AXES.map(()=>false);
-
-$("resultsPanel").classList.add("hidden");
-$("axisOverview").classList.add("hidden");
-$("assessment").classList.remove("hidden");
-
-renderQuestion();
-});
-
-renderQuestion();
-</script>
-</body>
-</html>
+</script></body></html>
