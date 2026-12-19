@@ -1,62 +1,329 @@
-from pathlib import Path
-p = Path("/mnt/data/chronos_assessment_engine.html")
-s = p.read_text(encoding="utf-8")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171715">
+<title>CHRONOS — Historical Assessment</title>
+<style>
+:root{
+  --bg:#171715;--panel:#22221f;--panel2:#292923;--line:#49463b;
+  --text:#e8e1cf;--muted:#aaa28f;--gold:#b89a5a;--red:#9d5148;
+  --green:#78856a;--paper:#d9cfb8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button{font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 56px}
+header{border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:24px}
+.kicker,.eyebrow,.meta,.smallcaps{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--gold)}
+.brand{font-size:clamp(34px,8vw,52px);letter-spacing:.12em;margin:8px 0 2px;font-weight:normal}
+.subtitle{color:var(--muted);font-size:14px;letter-spacing:.06em}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.progress-shell{height:5px;background:#39382f;margin:18px 0 7px;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif}
+.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0}
+.axis-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.axis-number{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.15em}
+h2{font-size:clamp(23px,5vw,32px);font-weight:normal;margin:7px 0 8px}
+.description{color:var(--muted);line-height:1.55;font-size:14px;max-width:650px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pill{font:10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 8px;color:var(--muted)}
+.case{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.statement{font-size:clamp(19px,4vw,25px);line-height:1.45;margin:0 0 24px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:13px 5px;cursor:pointer;min-height:70px;transition:.15s}
+.choice span{display:block;font:10px Arial,sans-serif;color:var(--muted);margin-top:5px}
+.choice:hover{border-color:var(--gold)}
+.choice.selected{border-color:var(--gold);background:#393426;box-shadow:inset 0 0 0 1px var(--gold)}
+.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+button.action{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 16px;cursor:pointer}
+button.action.primary{background:var(--gold);border-color:var(--gold);color:#171715;font-weight:bold}
+button.action:hover:not(:disabled){filter:brightness(1.12)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.status{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:11px Arial,sans-serif;margin-top:15px}
+.status strong{color:var(--text);font-weight:normal}
+.hidden{display:none!important}
+.checkpoint{text-align:center}
+.checkpoint h2{margin-top:8px}
+.checkpoint p{color:var(--muted);line-height:1.6}
+.checkpoint .controls{justify-content:center}
+.axis-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:16px}
+.axis-item{border:1px solid var(--line);padding:12px;background:#20201d}
+.axis-item b{display:block;font-weight:normal;margin-bottom:5px}
+.axis-item small{font:11px Arial,sans-serif;color:var(--muted)}
+.result-axis{margin:22px 0}
+.result-label{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;margin-bottom:8px}
+.bar{height:9px;background:#454237;position:relative}
+.bar-fill{height:100%;background:var(--gold)}
+.bar-mid{position:absolute;left:50%;top:-4px;height:17px;width:1px;background:var(--paper);opacity:.7}
+.result-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:5px}
+.notice{border-left:2px solid var(--red);padding:10px 13px;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.08em;line-height:1.6}
+@media(max-width:520px){.wrap{padding:16px 12px 40px}.scale{gap:5px}.choice{font-size:12px;min-height:66px;padding:10px 2px}.choice span{font-size:9px}.panel{padding:17px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="topline"><div class="kicker">Historical assessment project</div><div class="meta">Research prototype · Stage I</div></div>
+  <div class="brand">CHRONOS</div>
+  <div class="subtitle">A structured exploration of historical knowledge and interpretation</div>
+</header>
 
-s = s.replace(
-'''  if (answered === 9) {
-    $("checkpointText").textContent = "You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers.";
-  } else if (answered === 18) {
-    $("checkpointText").textContent = "You have reached the extended assessment depth. You can finish here or continue to all 27 questions.";
-  } else {
-    $("checkpointText").textContent = "You have answered all 27 questions in this axis.";
-  }
-  $("finishAxisBtn").textContent = "Finish this axis";
-  $("continueAxisBtn").textContent = answered === 9 ? "Continue to 18 or 27" : "Continue to 27";
-  $("continueAxisBtn").disabled = answered === 27;
-  if (answered === 27) $("checkpointActions").style.display = "none";
-  else $("checkpointActions").style.display = "flex";''',
-'''  if (answered === 9) {
-    $("checkpointText").textContent = "You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers.";
-  } else if (answered === 18) {
-    $("checkpointText").textContent = "You have reached the extended assessment depth. You can finish here or continue to all 27 questions.";
-  } else {
-    $("checkpointText").textContent = "You have answered all 27 questions in this axis. Finish this axis to continue.";
-  }
-  $("finishAxisBtn").textContent = "Finish this axis";
-  $("continueAxisBtn").textContent = answered === 9 ? "Continue to 18 or 27" : "Continue to 27";
-  $("continueAxisBtn").disabled = answered === 27;
-  $("checkpointActions").style.display = "flex";'''
-)
+<div id="assessment">
+  <div class="topline"><div class="eyebrow" id="overallLabel">Assessment progress</div><div class="meta" id="overallCount">0 / 243 answered</div></div>
+  <div class="progress-shell"><div class="progress-fill" id="overallFill"></div></div>
+  <div class="progress-caption"><span id="axesProgress">0 / 9 axes completed</span><span id="currentProgress">Axis 1 of 9</span></div>
 
-s = s.replace(
-'''$("nextBtn").addEventListener("click", () => {
-  if (answers[currentAxis][currentQuestion] === null) return;
-  const next = nextUnseenQuestion(currentAxis, currentQuestion+1);
-  if (next === -1) {
-    if (countAnswered(currentAxis) >= MIN_ANSWERS) showCheckpoint();
-    else alert("Please answer at least 9 questions in this axis before finishing.");
-  } else {
-    currentQuestion = next;
-    renderQuestion();
-    if (CHECKPOINTS.includes(countAnswered(currentAxis))) showCheckpoint();
-  }
-});''',
-'''$("nextBtn").addEventListener("click", () => {
-  if (answers[currentAxis][currentQuestion] === null) return;
-  if (CHECKPOINTS.includes(countAnswered(currentAxis))) {
-    showCheckpoint();
-    return;
-  }
-  const next = nextUnseenQuestion(currentAxis, currentQuestion+1);
-  if (next === -1) {
-    if (countAnswered(currentAxis) >= MIN_ANSWERS) showCheckpoint();
-    else alert("Please answer at least 9 questions in this axis before finishing.");
-  } else {
-    currentQuestion = next;
-    renderQuestion();
-  }
-});'''
-)
+  <section class="panel" id="questionPanel">
+    <div class="axis-head">
+      <div>
+        <div class="axis-number" id="axisNumber">AXIS 01</div>
+        <h2 id="axisTitle">Political organization</h2>
+        <div class="description" id="axisDescription"></div>
+      </div>
+      <div class="pills"><span class="pill" id="axisAnswered">0 answered</span><span class="pill" id="axisSkipped">0 skipped</span><span class="pill" id="axisDepth">27 question pool</span></div>
+    </div>
+    <div style="border-top:1px solid var(--line);margin:22px 0 20px"></div>
+    <div class="case" id="caseLabel">Historical case · Placeholder</div>
+    <p class="statement" id="statement">Question placeholder.</p>
+    <div class="scale" id="scale"></div>
+    <div class="controls">
+      <button class="action" id="backBtn">← Previous</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="action" id="skipBtn">Skip question</button>
+        <button class="action primary" id="nextBtn" disabled>Next question →</button>
+      </div>
+    </div>
+    <div class="status"><span>Question <strong id="questionNumber">1 / 27</strong></span><span>Minimum: <strong>9 answers</strong></span><span>Skip allowance: <strong id="skipAllowance">18 remaining</strong></span></div>
+  </section>
 
-p.write_text(s, encoding="utf-8")
-print("Updated the assessment checkpoint logic.")
+  <section class="panel checkpoint hidden" id="checkpointPanel">
+    <div class="eyebrow">Axis checkpoint</div>
+    <h2 id="checkpointTitle">A first assessment point has been reached.</h2>
+    <p id="checkpointText"></p>
+    <div class="controls">
+      <button class="action" id="finishAxisBtn">Finish this axis</button>
+      <button class="action primary" id="continueBtn">Continue →</button>
+    </div>
+  </section>
+</div>
+
+<section class="panel hidden" id="axisOverview">
+  <div class="eyebrow">Axis overview</div>
+  <h2>Assessment complete</h2>
+  <p class="description">All nine axes have been completed. Your results below show the average of your answered questions on each axis, alongside the number of answers used.</p>
+  <div class="axis-list" id="overviewList"></div>
+  <div class="controls"><button class="action primary" id="showResultsBtn">View results →</button></div>
+</section>
+
+<section class="panel hidden" id="resultsPanel">
+  <div class="eyebrow">CHRONOS · Results dossier</div>
+  <h2>Your assessment profile</h2>
+  <p class="description">Each axis is calculated independently. The centre represents a neutral average; the left and right ends represent the two stated orientations. Coverage indicates how many answers contributed to each score.</p>
+  <div id="results"></div>
+  <div class="notice">This is a prototype profile, not a definitive measure of historical expertise or political identity. The current question texts are placeholders and must be replaced with researched, balanced historical questions before the assessment is used publicly.</div>
+  <div class="controls"><button class="action" id="restartBtn">Restart assessment</button></div>
+</section>
+
+<footer>CHRONOS · HISTORICAL ARCHIVE / ANALYTICAL PROFILE<br>Prototype mechanics only. Historical question bank and entity comparisons are not yet populated.</footer>
+</div>
+
+<script>
+"use strict";
+const MIN_ANSWERS = 9;
+const MAX_SKIPS = 18;
+const CHECKPOINTS = [9,18,27];
+
+const AXES = [
+ {title:"Political organization",left:"Decentralization",right:"Centralization",description:"How decision-making authority, administration and local autonomy are organized."},
+ {title:"Military organization",left:"Decentralized forces",right:"Centralized forces",description:"How armed institutions are structured, governed and coordinated. This axis concerns historical organization, not tactics."},
+ {title:"Economic organization",left:"Market direction",right:"State direction",description:"How production, distribution, ownership and economic decisions are coordinated."},
+ {title:"Social organization",left:"Egalitarianism",right:"Hierarchy",description:"How status, authority, rights and social distinctions are structured."},
+ {title:"Religious organization",left:"Secular separation",right:"Religious-political integration",description:"How religious institutions and beliefs relate to political authority and public institutions."},
+ {title:"Cultural organization",left:"Cultural autonomy",right:"Cultural standardization",description:"How cultural differences, languages and regional identities are treated within a political order."},
+ {title:"Colonialism & imperialism",left:"Anti-imperialism",right:"Expansionism",description:"How a state or movement approaches external domination, territorial expansion and sovereignty."},
+ {title:"Political transformation",left:"Preservation",right:"Revolution",description:"How a movement or administration approaches continuity, reform and fundamental political change."},
+ {title:"International relations",left:"International cooperation",right:"Unilateralism",description:"How political actors approach diplomacy, alliances, shared institutions and independent action."}
+];
+
+// Placeholder records establish the full 27-question structure per axis.
+// Replace these with researched questions and historical case references later.
+const QUESTION_BANK = AXES.map((axis, axisIndex) =>
+ Array.from({length:27}, (_, questionIndex) => ({
+   caseName:`Research case ${String(axisIndex+1).padStart(2,"0")}.${String(questionIndex+1).padStart(2,"0")}`,
+   statement:`[Question placeholder ${questionIndex+1} of 27] A researched historical statement about ${axis.title.toLowerCase()} will appear here.`
+ }))
+);
+
+let currentAxis = 0;
+let currentQuestion = 0;
+let answers = AXES.map(() => Array(27).fill(null));
+let skipped = AXES.map(() => Array(27).fill(false));
+let finished = AXES.map(() => false);
+let checkpointOpen = false;
+
+const $ = id => document.getElementById(id);
+const scaleOptions = [
+ {label:"Strongly disagree",value:-1,short:"−1"},
+ {label:"Disagree",value:-0.5,short:"−0.5"},
+ {label:"Neutral",value:0,short:"0"},
+ {label:"Agree",value:0.5,short:"+0.5"},
+ {label:"Strongly agree",value:1,short:"+1"}
+];
+function countAnswered(axis){return answers[axis].filter(v=>v!==null).length}
+function countSkipped(axis){return skipped[axis].filter(Boolean).length}
+function totalAnswered(){return answers.reduce((sum,a)=>sum+a.filter(v=>v!==null).length,0)}
+function totalFinished(){return finished.filter(Boolean).length}
+function nextUnseenQuestion(axis,start=0){
+ for(let i=Math.max(0,start);i<27;i++) if(answers[axis][i]===null&&!skipped[axis][i]) return i;
+ for(let i=0;i<Math.max(0,start);i++) if(answers[axis][i]===null&&!skipped[axis][i]) return i;
+ return -1;
+}
+function updateProgress(){
+ const total=totalAnswered();
+ $("overallCount").textContent=`${total} / 243 answered`;
+ $("overallFill").style.width=`${total/243*100}%`;
+ $("axesProgress").textContent=`${totalFinished()} / 9 axes completed`;
+ $("currentProgress").textContent=`Axis ${Math.min(currentAxis+1,9)} of 9`;
+}
+function renderQuestion(){
+ checkpointOpen=false;
+ $("questionPanel").classList.remove("hidden");
+ $("checkpointPanel").classList.add("hidden");
+ const axis=AXES[currentAxis], question=QUESTION_BANK[currentAxis][currentQuestion];
+ $("axisNumber").textContent=`AXIS ${String(currentAxis+1).padStart(2,"0")}`;
+ $("axisTitle").textContent=axis.title;
+ $("axisDescription").textContent=axis.description;
+ $("axisAnswered").textContent=`${countAnswered(currentAxis)} answered`;
+ $("axisSkipped").textContent=`${countSkipped(currentAxis)} skipped`;
+ $("axisDepth").textContent="27 question pool";
+ $("caseLabel").textContent=`Historical case · ${question.caseName}`;
+ $("statement").textContent=question.statement;
+ $("questionNumber").textContent=`${currentQuestion+1} / 27`;
+ $("skipAllowance").textContent=`${MAX_SKIPS-countSkipped(currentAxis)} remaining`;
+ $("backBtn").disabled=currentQuestion===0;
+ $("skipBtn").disabled=answers[currentAxis][currentQuestion]!==null||skipped[currentAxis][currentQuestion]||countSkipped(currentAxis)>=MAX_SKIPS;
+ $("nextBtn").disabled=answers[currentAxis][currentQuestion]===null;
+ const scale=$("scale");scale.innerHTML="";
+ scaleOptions.forEach(option=>{
+  const button=document.createElement("button");
+  button.className="choice"+(answers[currentAxis][currentQuestion]===option.value?" selected":"");
+  button.innerHTML=`${option.short}<span>${option.label}</span>`;
+  button.setAttribute("aria-label",option.label);
+  button.addEventListener("click",()=>{
+   answers[currentAxis][currentQuestion]=option.value;
+   renderQuestion();
+   if(CHECKPOINTS.includes(countAnswered(currentAxis))) showCheckpoint();
+  });
+  scale.appendChild(button);
+ });
+ updateProgress();
+}
+function showCheckpoint(){
+ checkpointOpen=true;
+ $("questionPanel").classList.add("hidden");
+ $("checkpointPanel").classList.remove("hidden");
+ const n=countAnswered(currentAxis);
+ $("checkpointTitle").textContent=n===27?"All 27 questions answered":`${n} answers completed`;
+ $("checkpointText").textContent=n===9
+  ?"You have reached the minimum for this axis. You can finish with a basic profile or continue to 18 or 27 answers."
+  :n===18
+   ?"You can finish this axis with 18 answers or continue to the full 27-question depth."
+   :"You have completed all 27 questions for this axis. Finish this axis to continue.";
+ $("finishAxisBtn").disabled=n<MIN_ANSWERS;
+ $("continueBtn").disabled=n>=27;
+ $("continueBtn").textContent=n>=27?"Maximum reached":"Continue to next checkpoint →";
+}
+function finishCurrentAxis(){
+ if(countAnswered(currentAxis)<MIN_ANSWERS){alert("Please answer at least 9 questions in this axis before finishing.");return}
+ finished[currentAxis]=true;
+ if(currentAxis<8){
+  currentAxis++;
+  currentQuestion=nextUnseenQuestion(currentAxis,0);
+  renderQuestion();
+ }else{
+  $("assessment").classList.add("hidden");
+  $("axisOverview").classList.remove("hidden");
+  renderOverview();
+ }
+}
+$("nextBtn").addEventListener("click",()=>{
+ if(answers[currentAxis][currentQuestion]===null)return;
+ const answered=countAnswered(currentAxis);
+ if(CHECKPOINTS.includes(answered)){showCheckpoint();return}
+ const next=nextUnseenQuestion(currentAxis,currentQuestion+1);
+ if(next===-1){
+  if(answered>=MIN_ANSWERS)showCheckpoint();
+  else alert("Please answer at least 9 questions in this axis before finishing.");
+ }else{currentQuestion=next;renderQuestion()}
+});
+$("skipBtn").addEventListener("click",()=>{
+ if(countSkipped(currentAxis)>=MAX_SKIPS){alert("You have reached the maximum of 18 skipped questions in this axis.");return}
+ if(answers[currentAxis][currentQuestion]!==null)return;
+ skipped[currentAxis][currentQuestion]=true;
+ const next=nextUnseenQuestion(currentAxis,currentQuestion+1);
+ if(next===-1){
+  if(countAnswered(currentAxis)>=MIN_ANSWERS)showCheckpoint();
+  else alert("You have skipped 18 questions. Answer at least 9 of the remaining questions to finish this axis.");
+ }else{currentQuestion=next;renderQuestion()}
+});
+$("backBtn").addEventListener("click",()=>{
+ for(let i=currentQuestion-1;i>=0;i--){
+  if(!skipped[currentAxis][i]){currentQuestion=i;renderQuestion();return}
+ }
+});
+$("finishAxisBtn").addEventListener("click",finishCurrentAxis);
+$("continueBtn").addEventListener("click",()=>{
+ const n=countAnswered(currentAxis);
+ if(n>=27)return;
+ const next=nextUnseenQuestion(currentAxis,currentQuestion+1);
+ if(next===-1){showCheckpoint();return}
+ currentQuestion=next;renderQuestion();
+});
+function renderOverview(){
+ const list=$("overviewList");list.innerHTML="";
+ AXES.forEach((axis,i)=>{
+  const item=document.createElement("div");item.className="axis-item";
+  item.innerHTML=`<b>${String(i+1).padStart(2,"0")} · ${axis.title}</b><small>${countAnswered(i)} / 27 answers · ${countSkipped(i)} skipped</small>`;
+  list.appendChild(item);
+ });
+ updateProgress();
+}
+$("showResultsBtn").addEventListener("click",()=>{
+ $("axisOverview").classList.add("hidden");$("resultsPanel").classList.remove("hidden");renderResults();
+});
+function renderResults(){
+ const container=$("results");container.innerHTML="";
+ AXES.forEach((axis,i)=>{
+  const vals=answers[i].filter(v=>v!==null);
+  const mean=vals.reduce((a,b)=>a+b,0)/vals.length;
+  const score=(mean+1)*4.5;
+  const row=document.createElement("div");row.className="result-axis";
+  const label=document.createElement("div");label.className="result-label";
+  label.innerHTML=`<span>${String(i+1).padStart(2,"0")} · ${axis.title}</span><strong>${score.toFixed(1)} / 9</strong>`;
+  const ends=document.createElement("div");ends.className="result-label";
+  ends.innerHTML=`<span>${axis.left}</span><span>${axis.right}</span>`;
+  const bar=document.createElement("div");bar.className="bar";
+  const fill=document.createElement("div");fill.className="bar-fill";fill.style.width=`${score/9*100}%`;
+  const mid=document.createElement("div");mid.className="bar-mid";
+  bar.append(fill,mid);
+  const note=document.createElement("div");note.className="result-note";note.textContent=`Coverage: ${vals.length} / 27 answers`;
+  row.append(label,ends,bar,note);container.appendChild(row);
+ });
+}
+$("restartBtn").addEventListener("click",()=>{
+ if(!confirm("Restart the assessment? All current answers will be cleared."))return;
+ currentAxis=0;currentQuestion=0;
+ answers=AXES.map(()=>Array(27).fill(null));
+ skipped=AXES.map(()=>Array(27).fill(false));
+ finished=AXES.map(()=>false);
+ $("resultsPanel").classList.add("hidden");$("axisOverview").classList.add("hidden");$("assessment").classList.remove("hidden");
+ renderQuestion();
+});
+renderQuestion();
+</script>
+</body>
+</html>
